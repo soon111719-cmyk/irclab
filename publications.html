@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Publications | IRC Lab, Kookmin University</title>
+<meta name="description" content="IRC Lab publications: journal papers, international and domestic conference papers, patents and software registrations.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="publications">
+<header id="site-header" class="hd"></header>
+
+<main>
+<section class="ph grid-bg">
+  <div class="w">
+    <nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span>Publications</span></nav>
+    <h1>Publications</h1>
+    <p class="tg"><b>Papers, patents and software.</b> 검색하거나 연도 막대를 눌러 원하는 실적만 볼 수 있습니다.</p>
+    <div class="nosub"></div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:clamp(40px,5vw,64px)">
+  <div class="w">
+    <div class="stats" id="pubstats"></div>
+    <div class="ctl2">
+      <div class="filt" id="tabs" role="tablist" aria-label="Publication type"></div>
+      <label class="srch">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <span class="sr">Search publications</span>
+        <input id="q" type="search" placeholder="Search title, author, venue, year" autocomplete="off">
+      </label>
+    </div>
+    <div id="publist" role="tabpanel"></div>
+  </div>
+</section>
+</main>
+
+<footer id="site-footer" class="ft"></footer>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>
