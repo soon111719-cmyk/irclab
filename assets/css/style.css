@@ -542,7 +542,7 @@ button.bd:hover,.bd a:hover{color:var(--ink)}
 .mc.open .mn{color:var(--link)}
 .mc.open p{color:var(--ink2);font-size:15px}
 @media (max-width:960px){.mg{grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr))}}
-@media (max-width:560px){.mc{display:grid;grid-template-columns:104px minmax(0,1fr);align-items:center;gap:14px 16px;padding:14px 14px 18px}.mc>:not(.ava){margin-inline:0}.ava.mp{width:104px;border-radius:14px}.ava.mp .mono{font-size:38px}.ava.add{font-size:34px}.mc>dl,.mc>p{grid-column:1/-1}}
+@media (max-width:560px){.mg{grid-template-columns:1fr}.mc{display:grid;grid-template-columns:104px minmax(0,1fr);align-items:center;gap:14px 16px;padding:14px 14px 18px}.mc>:not(.ava){margin-inline:0}.ava.mp{width:104px;border-radius:14px}.ava.mp .mono{font-size:38px}.ava.add{font-size:34px}.mc>dl,.mc>p{grid-column:1/-1}}
 .pm{display:grid}
 .pmy{display:grid;grid-template-columns:110px minmax(0,1fr);gap:24px;padding:22px 0;border-top:1px solid var(--line)}
 .pmy:last-child{border-bottom:1px solid var(--line)}
