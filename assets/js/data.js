@@ -199,7 +199,7 @@ window.LAB = {
   },
 
   /* group 이름이 같은 사람끼리 묶여서 표시됩니다. 적힌 순서대로 나옵니다.
-     photo: 정사각형에 가까운 얼굴 사진 (예: "assets/img/people/jongseok-an.jpg"), 비워 두면 이름 첫 글자
+     photo: 세로 4:5 얼굴 사진, 600×750 권장 (예: "assets/img/people/jongseok-an.jpg"), 비워 두면 이름 첫 글자
      check: true → 영문 이름 등 확인이 필요한 사람 (showReviewTags 가 true 일 때 "확인 필요" 표시) */
   members: [
     { group: "M.S. Students", nameEn: "Jongseok An", nameKo: "안종석", photo: "assets/img/people/jongseok-an.jpg", role: "M.S. Student", since: "2026.03",
@@ -210,7 +210,7 @@ window.LAB = {
       email: "yulri1007@kookmin.ac.kr", topic: "Self-driving lab, manipulator control" },
     { group: "M.S. Students", nameEn: "Jungwook Choi", nameKo: "최정욱", photo: "assets/img/people/jungwook-choi.jpg", role: "M.S. Student", since: "2027.03",
       email: "soon111719@kookmin.ac.kr", topic: "Reinforcement-Learning-Based Vibration Suppression for EV Drivetrains and Closed-Form Impulse-Train Design for Input-Shaper Limits" },
-    { group: "Undergraduate Researchers", nameEn: "Byeonguk Oh", nameKo: "오병욱", photo: "", role: "Undergraduate Researcher", since: "",
+    { group: "Undergraduate Researchers", nameEn: "Byeonguk Oh", nameKo: "오병욱", photo: "assets/img/people/byeonguk-oh.jpg", role: "Undergraduate Researcher", since: "",
       email: "byeonguk417@kookmin.ac.kr", topic: "" },
     { group: "Undergraduate Researchers", nameEn: "Yumin Park", nameKo: "박유민", photo: "assets/img/people/yumin-park.jpg", role: "Undergraduate Researcher", since: "",
       email: "rharlfdl@kookmin.ac.kr", topic: "" }

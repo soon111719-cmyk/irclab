@@ -42,7 +42,7 @@ assets/img/news/      소식 대표 이미지·본문 사진
 |---|---|---|
 | 홈 배경 슬라이드 | `assets/img/hero/` | `hero.slides`의 `src`. 가로 1920px 이상(16:9). 글자가 왼쪽에 올라가므로 주제가 오른쪽에 있는 사진이 좋습니다. 장수 제한 없음 |
 | 지도교수 | `assets/img/people/` | `pi.photo` (세로 4:5 권장, 예: 800×1000) |
-| 구성원 | `assets/img/people/` | 각 `members` 항목의 `photo` (얼굴이 가운데 오는 정사각형 권장, 400×400 이상) |
+| 구성원 | `assets/img/people/` | 각 `members` 항목의 `photo` (세로 4:5, 600×750 권장. 다른 구성원 사진과 머리 크기·위치를 비슷하게 맞추면 보기 좋습니다) |
 | 갤러리 | `assets/img/gallery/` | 각 `gallery` 항목의 `photos: ["...jpg", "...jpg"]` (첫 장은 홈 '최근 활동' 표지로도 쓰임. 목록 왼쪽 이모티콘은 `emoji: "🎤"`로 바꿀 수 있음). 설명을 달려면 `{ src: "...jpg", caption: "설명" }` |
 | 소식 대표 이미지 | `assets/img/news/` | 각 `news` 항목의 `image`. 본문 맨 위에 크게 나오며, 가로 사진이든 포스터·상장 같은 세로 이미지든 그대로 쓸 수 있습니다. 목록에는 사진 대신 분류별 이모티콘이 나옵니다(`emoji: "🏆"`로 바꿀 수 있음). 본문 아래 사진은 `photos: [...]` |
 
@@ -76,6 +76,7 @@ assets/img/news/      소식 대표 이미지·본문 사진
 3. **Settings → Pages**에서 Source를 `Deploy from a branch`, Branch를 `main` / `(root)`로 저장합니다.
 4. 1~2분 뒤 `https://<계정명>.github.io/irclab/` 주소로 열립니다.
 5. 학교 도메인(예: irclab.kookmin.ac.kr)을 쓰려면 같은 화면의 **Custom domain**에 입력하고, 학교 전산팀에 CNAME 등록을 요청하세요.
+6. 수정한 파일을 다시 올리면 1~2분 뒤 사이트에 반영됩니다. 방문자의 브라우저는 CSS·JS 파일을 최대 10분 동안 저장해 두므로, `data.js`·`site.js`·`style.css`를 고쳤다면 모든 HTML 파일에 있는 `?v=20261217`을 그날 날짜(예: `?v=20270115`)로 한꺼번에 바꿔서 올려 주세요. 그래야 이전에 사이트를 본 사람에게도 새 내용이 바로 보입니다 (편집기의 '폴더 전체에서 바꾸기'를 쓰면 편합니다).
 
 ## 배포 전후에 바꿀 옵션 (data.js → meta)
 
