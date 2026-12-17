@@ -53,15 +53,17 @@
   const CI = (L.conferences && L.conferences.international) || [];
   const CD = (L.conferences && L.conferences.domestic) || [];
   const P = L.patents || [];
+  const SW = Array.isArray(L.software) ? L.software : [];
+  const swYear = o => { const m = /(\d{4})/.exec(o.date || o.no || ''); return m ? +m[1] : 0; };
   const PRJ = [...(L.projects.ongoing || []), ...(L.projects.completed || []).map(p => ({ ...p, done: true }))];
   const live = p => !p.done && ongoing(p);
   const PRJ_ON = PRJ.filter(live), PRJ_DONE = PRJ.filter(p => !live(p));
   const count = (a, f) => a.filter(f).length;
   const S = {
-    j: J.length, scie: count(J, p => p.idx === 'SCIE'), scopus: count(J, p => p.idx === 'SCOPUS'), kci: count(J, p => p.idx === 'KCI'), q1: count(J, p => p.q === 'Q1'),
+    j: J.length, scie: count(J, p => p.idx === 'SCIE'), scopus: count(J, p => p.idx === 'SCOPUS'), kci: count(J, p => p.idx === 'KCI'), q1: count(J, p => p.idx === 'SCIE' && p.q === 'Q1'),
     ci: CI.length, cd: Math.max(CD.length, (L.conferences && L.conferences.domesticCount) || 0),
     p: P.length, reg: count(P, p => p.s === 'reg'), us: count(P, p => p.s === 'reg' && p.c !== 'KR'), kr: count(P, p => p.s === 'reg' && p.c === 'KR'), app: count(P, p => p.s === 'app'),
-    sw: (L.software && L.software.count) || 0,
+    sw: SW.length,
     on: PRJ_ON.length
   };
   S.c = S.ci + S.cd;
@@ -89,6 +91,9 @@
   /* pictures for news without a photo, one per category */
   const NCAT = { '수상': 'award', '학술발표': 'talk', '언론보도': 'press' };
   const ncat = c => NCAT[c] || 'etc';
+  /* emoji beside news and gallery rows: the item's own emoji, else one for its category */
+  const EMO = { '수상': '🏆', '학술발표': '🎤', '학회': '🎤', '언론보도': '📰', '행사': '🎉' };
+  const emo = (x, d) => `<span class="emo" aria-hidden="true">${esc(x.emoji || EMO[x.cat] || d)}</span>`;
   const CICON = {
     award: sv('<circle cx="24" cy="30" r="11"/><path d="M17.5 21L13 6h8l3.5 9M30.5 21L35 6h-8l-3.5 9"/><path d="M24 25l1.7 3.4 3.8.6-2.7 2.6.6 3.7-3.4-1.8-3.4 1.8.6-3.7-2.7-2.6 3.8-.6z"/>', '0 0 48 48', 2),
     talk: sv('<rect x="6" y="7" width="36" height="24" rx="3"/><path d="M24 31v7M16 42l8-4 8 4"/><path d="M13 24l7-6.5 5 4 9.5-8.5"/>', '0 0 48 48', 2),
@@ -180,6 +185,7 @@
   J.forEach(p => add('Journal papers', p.t, `${p.v} · ${p.y} · ${p.a}`, p.doi ? doiUrl(p.doi) : 'publications.html#journal', p.doi));
   CI.forEach(p => add('Conference papers', p.t, `${p.v} · ${p.y}${p.a ? ' · ' + p.a : ''}`, p.doi ? doiUrl(p.doi) : 'publications.html#conference', p.doi));
   P.forEach(p => add('Patents', p.t, `${p.no}${p.date ? ' · ' + p.date : ''}`, 'publications.html#patents'));
+  SW.forEach(p => add('Software', p.t, `${p.no}${p.date ? ' · ' + p.date : ''}`, 'publications.html#software'));
   PRJ.forEach(p => add('Projects', p.ko, `${p.en} · ${p.start} – ${p.end}${live(p) ? '' : ' · Completed'}`, live(p) ? 'projects.html' : 'projects-completed.html'));
   (L.courses || []).forEach(c => add('Teaching', `${c.ko} · ${c.en}`, c.level, 'teaching.html'));
   (L.news || []).forEach((n, i) => add('News', n.title, `${ymd(n.date)} · ${n.cat}`, `news.html#${nid(i)}`));
@@ -346,7 +352,6 @@
   /* photos may be written as "path.jpg" or { src: "path.jpg", caption: "..." } */
   const psrc = p => (typeof p === 'string' ? p : p && p.src) || '';
   const pcap = p => (p && typeof p === 'object' && p.caption) || '';
-  const ppos = p => (p && typeof p === 'object' && p.pos) || '';
   const pvid = p => (p && typeof p === 'object' && p.video) || '';
 
   /* gallery tiles (home) */
@@ -364,7 +369,6 @@
     : `<ul>${x.map(li => `<li>${esc(li)}</li>`).join('')}</ul>`;
   const prose = n => paras(n).map(x => Array.isArray(x) ? plist(x) : String(x).startsWith('## ') ? `<h3>${esc(String(x).slice(3))}</h3>` : `<p>${esc(x)}</p>`).join('');
   const nph = (n, big) => `<span class="nph c-${ncat(n.cat)}${big ? ' big' : ''}" aria-hidden="true">${CICON[ncat(n.cat)]}<span><b>${esc(n.cat || 'News')}</b><em>${esc(ymd(n.date))}</em></span></span>`;
-  const nimg = (n, big) => { const s = psrc(n.image), pos = ppos(n.image); return s ? `<img src="${esc(s)}" alt=""${pos ? ` style="object-position:${esc(pos)}"` : ''}${big ? '' : ' loading="lazy"'} decoding="async">` : nph(n, big); };
   /* the representative picture first, then the story's photos, each once */
   const npics = n => { const a = [n.image, ...(n.photos || [])].filter(p => psrc(p)); return a.filter((p, j) => a.findIndex(q => psrc(q) === psrc(p)) === j); };
   const nlinks = n => [...(n.link ? [n.link] : []), ...(n.links || [])].map(l => typeof l === 'string' ? { text: '원문 기사', url: l } : l).filter(l => l && l.url);
@@ -559,7 +563,7 @@
   R.people = () => {
     const pi = L.pi;
     const tl = rows => `<ul class="tl">${rows.map(([p, a, b]) => `<li><div class="p">${esc(p)}</div><b>${esc(a)}</b><span>${esc(b)}</span></li>`).join('')}</ul>`;
-    put('prof', `<div class="pcol">${ava(pi, 'pp')}<div class="role">${esc(pi.title)} · ${esc(pi.degree)}</div><div class="nm">${esc(pi.nameEn)}<small>${esc(pi.nameKo)} 교수</small></div><p class="ttl">${esc(pi.affil)}</p><dl class="kv"><dt>Email</dt><dd><a href="mailto:${esc(pi.email)}">${esc(pi.email)}</a></dd><dt>Phone</dt><dd>${esc(pi.phone)}</dd><dt>Office</dt><dd>${esc(pi.office)}</dd></dl><div class="lk">${ext(M.links.scholar, 'Google Scholar ↗', 'btn line sm')}${ext(M.links.orcid, 'ORCID ↗', 'btn line sm')}${ext(M.links.cv, 'CV ↗', 'btn line sm')}</div></div><div><div class="block"><h3>About</h3><p class="bio">${esc(pi.bio)}</p><div class="tags" style="margin-top:20px">${pi.interests.map(i => `<span class="tag">${esc(i)}</span>`).join('')}</div></div><div class="block two"><div><h3>Career</h3>${tl(pi.career)}</div><div><h3>Education</h3>${tl(pi.education)}</div></div><div class="block"><h3>Professional activities</h3><ul class="rows">${pi.activities.map(([p, t]) => `<li><span>${esc(p || '—')}</span><div>${esc(t)}</div></li>`).join('')}</ul></div><div class="block"><h3>Awards and honors</h3><ul class="rows">${pi.awards.map(([y, t]) => `<li><span>${esc(y)}</span><div>${esc(t)}</div></li>`).join('')}</ul></div></div>`);
+    put('prof', `<div class="pcol">${ava(pi, 'pp')}<div class="role">${esc(pi.title)} · ${esc(pi.degree)}</div><div class="nm">${esc(pi.nameEn)}<small>${esc(pi.nameKo)} 교수</small></div><p class="ttl">${esc(pi.affil)}</p><dl class="kv"><dt>Email</dt><dd><a href="mailto:${esc(pi.email)}">${esc(pi.email)}</a></dd><dt>Phone</dt><dd>${esc(pi.phone)}</dd><dt>Office</dt><dd>${esc(pi.office)}</dd></dl><div class="lk">${ext(M.links.scholar, 'Google Scholar ↗', 'btn line sm')}${ext(M.links.orcid, 'ORCID ↗', 'btn line sm')}${ext(M.links.cv, 'CV ↗', 'btn line sm')}</div></div><div><div class="block"><h3>About</h3>${pi.about ? `${pi.about.lead ? `<p class="blead">${esc(pi.about.lead)}</p>` : ''}${[].concat(pi.about.text || []).map(t => `<p class="bio">${esc(t)}</p>`).join('')}` : `<p class="bio">${esc(pi.bio)}</p>`}<div class="tags" style="margin-top:20px">${pi.interests.map(i => `<span class="tag">${esc(i)}</span>`).join('')}</div></div><div class="block two"><div><h3>Career</h3>${tl(pi.career)}</div><div><h3>Education</h3>${tl(pi.education)}</div></div><div class="block"><h3>Professional activities</h3><ul class="rows">${pi.activities.map(([p, t]) => `<li><span>${esc(p || '—')}</span><div>${esc(t)}</div></li>`).join('')}</ul></div><div class="block"><h3>Awards and honors</h3><ul class="rows">${pi.awards.map(([y, t]) => `<li><span>${esc(y)}</span><div>${esc(t)}</div></li>`).join('')}</ul></div></div>`);
 
     const ME = L.members || [];
     const groups = [...new Set(ME.map(m => m.group))];
@@ -621,7 +625,7 @@
 
   R.publications = () => {
     put('pubstats', [
-      [S.j, 'Journal papers', `SCIE ${S.scie} · SCOPUS ${S.scopus} · KCI ${S.kci}`],
+      [S.j, 'Journal papers', `SCIE ${S.scie} (Q1 ${S.q1}) · SCOPUS ${S.scopus} · KCI ${S.kci}`],
       [S.c, 'Conference papers', `International ${S.ci} · Domestic ${S.cd}`],
       [S.p, 'Patents', `US ${S.us} · Korea ${S.kr} · Pending ${S.app}`],
       [S.sw, 'Software', 'Registered programs']
@@ -633,8 +637,8 @@
     if (!tabs || !out || !q) return;
     const keys = TABS.map(t => t[0]);
     let curK = keys.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'journal';
-    let flt = 'all', yr = null;
-    const match = (o, s) => !s || [o.t, o.a, o.v, o.y, o.loc, o.no, o.idx].join(' ').toLowerCase().includes(s);
+    let yr = null;
+    const match = (o, s) => !s || [o.t, o.a, o.v, o.y, o.loc, o.no, o.idx, o.date].join(' ').toLowerCase().includes(s);
     const bars = list => {
       if (!list.length) return '';
       const ys = list.map(it => it.o.y), lo = Math.min(...ys), hi = Math.max(...ys), c = {};
@@ -655,13 +659,13 @@
       const s = q.value.trim().toLowerCase();
       let html = '';
       if (curK === 'journal') {
-        const base = J.map((o, i) => ({ o, n: 'J' + (J.length - i) })).filter(it => (flt === 'all' || (flt === 'Q1' ? it.o.q === 'Q1' : it.o.idx === flt)) && match(it.o, s));
+        const base = J.map((o, i) => ({ o, n: 'J' + (J.length - i) })).filter(it => match(it.o, s));
         const items = yr ? base.filter(it => it.o.y === yr) : base;
-        html = `<div class="filt" role="group" aria-label="Index" style="margin-top:20px">${['all', 'SCIE', 'SCOPUS', 'KCI', 'Q1'].map(f => `<button class="fbtn" type="button" data-f="${f}" aria-pressed="${f === flt}">${f === 'all' ? 'All' : f}</button>`).join('')}</div>${bars(base)}${countLine(items.length)}${byYear(items)}`;
+        html = `${bars(base)}${countLine(items.length)}${byYear(items) || '<p class="cnt">No matching papers.</p>'}`;
       } else if (curK === 'conference') {
-        const base = CONF.filter(it => (flt === 'all' || it.k === flt) && match(it.o, s));
+        const base = CONF.filter(it => match(it.o, s));
         const items = yr ? base.filter(it => it.o.y === yr) : base;
-        html = `<div class="filt" role="group" aria-label="Conference type" style="margin-top:20px">${[['all', 'All'], ['int', 'International'], ['dom', 'Domestic']].map(([f, t]) => `<button class="fbtn" type="button" data-f="${f}" aria-pressed="${f === flt}">${t}</button>`).join('')}</div>${bars(base)}${countLine(items.length)}${byYear(items) || '<p class="cnt">No matching papers.</p>'}${flt === 'int' ? '' : domesticNote()}`;
+        html = `${bars(base)}${countLine(items.length)}${byYear(items) || '<p class="cnt">No matching papers.</p>'}${domesticNote()}`;
       } else if (curK === 'patents') {
         const list = P.filter(o => match(o, s));
         const sec = (title, f) => { const l = list.filter(f); return l.length ? `<h3 class="subh">${title} <em>${l.length}</em></h3>${l.map(o => `<div class="pt-row"><span class="n">${esc(o.no)}</span><span>${esc(o.t)}${chk(o)}</span><span class="d">${esc(o.date || '')}</span></div>`).join('')}` : ''; };
@@ -669,12 +673,15 @@
         if (!html) html = '<p class="cnt">No matching patents.</p>';
         if (L.patentTitlesDraft && M.showReviewTags) html += '<p class="note">특허 명칭은 임시 영문 요약입니다. 공식 명칭으로 교체가 필요합니다.</p>';
       } else {
-        html = `<div class="empty"><b>${S.sw} registered computer programs</b>${esc(L.software.note)} ${ext(M.links.oldSite + 'publication/patents', 'Full list on the previous site ↗')}</div>`;
+        const list = SW.filter(o => match(o, s));
+        const g = new Map();
+        list.forEach(o => { const y = swYear(o); if (!g.has(y)) g.set(y, []); g.get(y).push(o); });
+        html = [...g.entries()].sort((a, b) => b[0] - a[0]).map(([y, l]) => `<h3 class="subh">${y || '—'} <em>${l.length}</em></h3>${l.map(o => `<div class="pt-row"><span class="n">${esc(o.no)}</span><span>${esc(o.t)}${chk(o)}</span><span class="d">${esc(o.date || '')}</span></div>`).join('')}`).join('') || '<p class="cnt">No matching programs.</p>';
       }
       out.innerHTML = html;
     };
     const select = k => {
-      curK = k; flt = 'all'; yr = null;
+      curK = k; yr = null;
       tabs.querySelectorAll('.fbtn').forEach(b => { const on = b.dataset.k === k; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; });
       out.setAttribute('aria-labelledby', 'tab-' + k);
       draw2();
@@ -690,7 +697,6 @@
       select(n); document.getElementById('tab-' + n).focus();
     });
     out.addEventListener('click', e => {
-      const f = e.target.closest('[data-f]'); if (f) { flt = f.dataset.f; yr = null; draw2(); return; }
       const y = e.target.closest('[data-y]'); if (y) { const v = +y.dataset.y; yr = yr === v ? null : v; draw2(); return; }
       if (e.target.closest('[data-clear]')) { yr = null; draw2(); }
     });
@@ -704,7 +710,8 @@
     const O = done ? PRJ_DONE : PRJ_ON;
     put('psub', [['projects.html', 'Ongoing', PRJ_ON.length, !done], ['projects-completed.html', 'Completed', PRJ_DONE.length, done]].map(([h, t, n, on]) => `<a href="${h}"${on ? ' class="on" aria-current="page"' : ''}>${t} <em>${n}</em></a>`).join(''));
     put('ptable', O.length ? grantsTable(O) : `<div class="empty"><b>${done ? 'No completed projects yet.' : 'No ongoing projects.'}</b></div>`);
-    if (!O.length) { const g = document.getElementById('timeline'); if (g) g.hidden = true; return; }
+    /* the period timeline is drawn for ongoing projects only */
+    if (done || !O.length) { const g = document.getElementById('timeline'); if (g) g.hidden = true; return; }
     const lo = Math.floor(Math.min(...O.map(p => dec(p.start))));
     const hi = Math.ceil(Math.max(...O.map(p => dec(p.end) + 1 / 12)));
     const pc = v => (v - lo) / (hi - lo) * 100;
@@ -745,7 +752,7 @@
       a.forEach((x, k) => { if (k && x - a[k - 1] > 1) out.push(0); out.push(x); });
       return out;
     };
-    const row = ({ n, i }) => `<li class="nrow" data-i="${i}"><a href="#${nid(i)}"><span class="nthumb">${nimg(n)}</span><span class="nbody"><span class="nmeta"><span class="ctag">${esc(n.cat)}</span><time datetime="${esc(n.date)}">${esc(ymd(n.date))}</time>${(n.photos || []).length ? `<span class="npc">${IC.img}${n.photos.length}</span>` : ''}</span><span class="nt">${esc(n.title)}</span><span class="nx">${esc(plain(n))}</span><span class="go">자세히 보기 <i>→</i></span></span></a></li>`;
+    const row = ({ n, i }) => `<li class="nrow" data-i="${i}"><a href="#${nid(i)}">${emo(n, '📌')}<span class="nbody"><span class="nmeta"><span class="ctag">${esc(n.cat)}</span><time datetime="${esc(n.date)}">${esc(ymd(n.date))}</time>${(n.photos || []).length ? `<span class="npc">${IC.img}${n.photos.length}</span>` : ''}</span><span class="nt">${esc(n.title)}</span><span class="nx">${esc(plain(n))}</span><span class="go">자세히 보기 <i>→</i></span></span></a></li>`;
     const drawList = () => {
       const F = filtered();
       const total = Math.max(1, Math.ceil(F.length / PER));
@@ -827,13 +834,13 @@
     const ys = [...new Set(A.map(a => a.y).filter(Boolean))].sort().reverse();
     const gf = put('gfilt', ['', ...ys].map(y => `<button class="fbtn" type="button" data-y="${y}" aria-pressed="${!y}">${y || '전체'}<em>${y ? A.filter(a => a.y === y).length : A.length}</em></button>`).join(''));
     const viewSet = a => ({ title: a.title, meta: [[IC.cal, a.date], [IC.pin, a.place], [IC.tag, a.cat]], photos: a.ph });
-    const cover = a => a.ph.length ? `<img src="${esc(psrc(a.ph[0]))}" alt="" loading="lazy" decoding="async">` : `<span class="gph" aria-hidden="true"><b>${esc(String(a.date || '').replace(/^\d{4}\.?/, ''))}</b><em>${esc(a.y)}</em></span>`;
     const rowA = a => {
       const n = a.ph.length;
       const k = N.findIndex(x => x.album === a.id);
-      const strip = a.ph.slice(1, 5).map(p => `<img src="${esc(psrc(p))}" alt="" loading="lazy" decoding="async">`).join('') + (n > 5 ? `<span class="more-n">+${n - 5}</span>` : '');
+      /* up to five small photos; past five, four and a "+n" box */
+      const strip = (n > 5 ? a.ph.slice(0, 4) : a.ph).map(p => `<img src="${esc(psrc(p))}" alt="" loading="lazy" decoding="async">`).join('') + (n > 5 ? `<span class="more-n">+${n - 4}</span>` : '');
       const meta = `${a.cat ? `<span class="gtag">${esc(a.cat)}</span>` : ''}<span>${esc(a.date)}</span>${a.place ? `<span>${esc(a.place)}</span>` : ''}<span>${n ? `사진 ${n}장` : '사진 준비 중'}</span>`;
-      const body = `<div class="gcv">${cover(a)}${n ? `<span class="gcnt">${IC.img}${n}</span>` : ''}</div><div class="gbd"><h3 class="gtt">${esc(a.title)}</h3><p class="gmt">${meta}</p>${a.text ? `<p class="gx">${esc(a.text)}</p>` : ''}${strip ? `<div class="gstrip">${strip}</div>` : ''}</div>`;
+      const body = `${emo(a, '📷')}<div class="gbd"><h3 class="gtt">${esc(a.title)}</h3><p class="gmt">${meta}</p>${a.text ? `<p class="gx">${esc(a.text)}</p>` : ''}${strip ? `<div class="gstrip">${strip}</div>` : ''}</div>`;
       if (n) return `<article class="grow" id="${esc(a.id)}" data-a="${a.i}" role="button" tabindex="0" aria-label="${esc(a.title)}, 사진 ${n}장 열기">${body}<span class="gob">${IC.max}<span>열기</span></span></article>`;
       return `<article class="grow off" id="${esc(a.id)}">${body}${k >= 0 ? `<a class="gob" href="news.html#${nid(k)}">소식 보기 <i>→</i></a>` : ''}</article>`;
     };

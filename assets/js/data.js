@@ -140,7 +140,17 @@ window.LAB = {
     phone: "02-910-4675",
     office: "Rm. 328, Engineering Building",
     interests: ["Motion control", "Input shaping", "Magnetic levitation", "Mechatronics", "AI-based control"],
+    /* bio: 홈 화면 '지도교수' 칸에 보이는 짧은 소개 */
     bio: "Before joining Kookmin University in 2025, he spent over ten years as a senior researcher in the Department of AI Machinery at the Korea Institute of Machinery & Materials (KIMM), and taught at the UST-KIMM School. He received his Ph.D. and M.S. in mechanical engineering from KAIST.",
+    /* about: People 페이지 About 칸. lead 는 첫 줄, text 는 문단 목록 */
+    about: {
+      lead: "Prof. Chang-Wan Ha",
+      text: [
+        "Chang-Wan Ha is an Assistant Professor in the Department of Mechanical Engineering at Kookmin University.",
+        "His research focuses on intelligent mechanical and robotic systems based on dynamics, robotics, and control engineering, with particular emphasis on high-performance motion control, input shaping, and motion profile optimization. He also has extensive R&D experience in magnetic levitation transport systems for semiconductor manufacturing.",
+        "His research aims to bridge theory and practice through advanced control strategies and experimental validation, enabling high-speed, high-precision, and low-vibration operation of mechanical and robotic systems."
+      ]
+    },
     career: [
       ["2025.03 – present", "Assistant Professor", "Dept. of Mechanical Engineering, Kookmin University"],
       ["2023.09 – 2025.02", "Associate Professor", "UST-KIMM School"],
@@ -365,10 +375,26 @@ window.LAB = {
   ],
   patentTitlesDraft: true,
 
-  software: {
-    count: 17,
-    note: "Registered computer programs: maglev wafer-transfer simulation, intelligent CCTV analysis, BLDC motor control and robot control software."
-  },
+  /* 프로그램(소프트웨어) 저작권 등록: 최신 등록을 맨 위에 추가하세요. 등록번호의 연도별로 묶여 표시됩니다. */
+  software: [
+    { t: "반도체 웨이퍼 이송장비용 자기부상 시스템의 자세제어 시뮬레이션 프로그램 ver2.0", no: "C-2023-033789", date: "2023.08.11" },
+    { t: "반도체 웨이퍼 핸들링 로봇용 자기부상 이송 시스템의 자세제어 프로그램", no: "C-2023-033790" },
+    { t: "공공체육시설 안전관리를 위한 지능형 CCTV 구축용 영상기반의 이용객 검출 및 추적 프로그램", no: "C-2023-021826" },
+    { t: "BLDC전동기 벡터제어 및 Gate 신호생성 알고리즘 성능검증 프로그램", no: "C-2023-009351" },
+    { t: "화학공장 안전관리를 위한 지능형 CCTV 구축용 영상기반의 이상행동 검출 프로그램", no: "C-2022-048748" },
+    { t: "힘제어 기반 조작을 이용한 작업 대상물의 피킹 및 플레이스 작업 프로그램", no: "C-2022-014618" },
+    { t: "모바일 메니퓰레이터의 전신 제어 프로그램", no: "C-2022-014510" },
+    { t: "반도체 웨이퍼 이송장비용 자기부상 시스템의 자세제어 시뮬레이션 프로그램 Ver. 1.0", no: "C-2021-058560" },
+    { t: "도시철도 객차 내 지능형 CCTV 구축을 위한 영상기반의 이상행동 검출 프로그램", no: "C-2021-058561" },
+    { t: "반도체 웨이퍼 이송장비용 자기부상 제어 프로그램", no: "C-2021-039379" },
+    { t: "반도체 웨이퍼 이송장비 동적거동 분석을 위한 시뮬레이션 프로그램", no: "C-2021-039378" },
+    { t: "시설물 재난안전 관리시스템을 위한 ARIMA 모형 기법 기반 기울기 예측 프로그램", no: "C-2020-045832" },
+    { t: "시설물 재난안전 관리 시스템을 위한 인공지능 기반 기울기 예측 프로그램 Ver.1.0", no: "C-2020-045833" },
+    { t: "실내 이동 로봇의 자율 주행 프로그램", no: "C-2020-039816" },
+    { t: "로컬 관리 시스템(Edge) 운영 프로그램 Ver. 1.0", no: "C-2020-039391" },
+    { t: "회전정렬 정차가 가능한 인터모달 운송열차 정적해석 프로그램", no: "C-2019-036532" },
+    { t: "인공지능을 이용한 화재 대피경로 안내 프로그램", no: "C-2019-023160" }
+  ],
 
   /* ---------------- Projects ---------------- */
   projects: {
@@ -379,7 +405,9 @@ window.LAB = {
       { ko: "개인연구 – 신진연구 (유형B)", en: "Early-Career Researcher Program (Type B)", sponsor: "National Research Foundation of Korea (NRF) · Ministry of Science and ICT", start: "2026.03", end: "2031.02", grant: "RS-2026-25473823",
         ack: { ko: "이 성과는 정부(과학기술정보통신부)의 재원으로 한국연구재단의 지원을 받아 수행된 연구임 (RS-2026-25473823)",
                en: "This work was supported by the National Research Foundation of Korea (NRF) grant funded by the Korea government (MSIT) (RS-2026-25473823)." } },
-      { ko: "AI 스타펠로우십 지원사업", en: "AI Star Fellowship Program", sponsor: "IITP · Ministry of Science and ICT", start: "2025.04", end: "2030.12", grant: "RS-2025-02219317" }
+      { ko: "AI 스타펠로우십 지원사업", en: "AI Star Fellowship Program", sponsor: "Institute of Information & Communications Technology Planning & Evaluation (IITP) · Ministry of Science and ICT", start: "2025.04", end: "2030.12", grant: "RS-2025-02219317",
+        ack: { ko: "이 성과는 정부(과학기술정보통신부)의 재원으로 정보통신기획평가원의 지원을 받아 수행된 연구임 (RS-2025-02219317)",
+               en: "This work was supported by the Institute of Information & Communications Technology Planning & Evaluation (IITP) grant funded by the Korea government (MSIT) (RS-2025-02219317)." } }
     ],
     /* 행정적으로 끝난 과제는 여기로 옮기면 종료일과 상관없이 Completed 페이지에 나옵니다 */
     completed: [
@@ -401,7 +429,8 @@ window.LAB = {
   /* ---------------- News ----------------
      최신 소식을 맨 위에 추가하세요. 한 페이지에 10개씩 보이고, 넘치면 자동으로 다음 페이지가 생깁니다.
      date    : "YYYY-MM-DD"            cat : 분류 (수상 / 학술발표 / 언론보도 / 소식 ...)
-     image   : 대표 이미지 경로. 목록과 본문 맨 위에 쓰입니다. 비워 두면 분류별 그림이 대신 들어갑니다.
+     emoji   : 목록 왼쪽 이모티콘. 비워 두면 분류별 기본값 (수상 🏆, 학술발표 🎤, 언론보도 📰, 그 밖 📌)
+     image   : 대표 이미지 경로. 본문 맨 위에 쓰입니다 (목록에는 이모티콘이 나옵니다). 비워 두면 분류별 그림이 대신 들어갑니다.
                예) image: "assets/img/news/2026-11-ksme.jpg"  (가로 16:10 정도, 1200px 이상 권장)
      summary : 목록에 보일 두세 줄 요약. 없으면 본문 첫 문단을 씁니다.
      body    : 본문. 문단 하나에 따옴표 하나. "## 소제목" 은 소제목, [ "항목", "항목" ] 은 글머리표 목록이 됩니다.
@@ -463,6 +492,7 @@ window.LAB = {
   /* ---------------- Gallery (사진 앨범) ----------------
      앨범 하나 = 행사 하나. 연도별로 묶여 최신 순으로 표시됩니다. id 는 영문·숫자·하이픈만.
      cat: 분류 (학회 / 수상 / 행사 ...)   place: 장소   text: 한 줄 설명
+     emoji: 왼쪽 이모티콘. 비워 두면 분류별 기본값 (학회 🎤, 수상 🏆, 행사 🎉, 그 밖 📷)
      photos: 사진 경로 목록. 첫 장이 표지가 되고, 누르면 크게 넘겨 볼 수 있습니다. 첫 장은 홈 '최근 활동'에도 쓰입니다.
      예) photos: ["assets/img/gallery/ksme-2026-fall-1.jpg", "assets/img/gallery/ksme-2026-fall-2.jpg"]
          사진마다 설명을 달려면 { src: "...jpg", caption: "포스터 발표" } 처럼 적습니다. */

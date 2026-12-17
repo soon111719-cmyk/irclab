@@ -11,10 +11,10 @@
 | people.html | 지도교수 프로필(사진·경력·학력·활동·수상), 구성원 카드(사진·그룹별 탭·이메일 복사), Past members(이름·기간) |
 | research.html | 연구분야별 설명·움직이는 그림·세부 연구·대표 논문, 대표 과제, 연구 과제 표 |
 | publications.html | 저널·학회·특허·소프트웨어 탭, 검색, 연도별 막대(누르면 해당 연도만), 인용문 복사(Cite) |
-| projects.html | 연구 과제 표 + 기간 타임라인 |
+| projects.html | 진행 과제 표 + 기간 타임라인 (완료 과제 `projects-completed.html`는 표만) |
 | teaching.html | 강의 |
-| news.html | 소식 목록 (대표 이미지·요약, 10개씩 페이지 넘김, 분류·검색) → 누르면 본문 페이지 (큰 이미지, 소제목·목록, 사진, 이전/다음 소식) |
-| gallery.html | 연도별 사진 앨범 목록 (표지·사진 수·미리보기 줄, 연도 필터·검색) → 누르면 사진 보기 창 (← → 키, 밀어서 넘기기) |
+| news.html | 소식 목록 (분류별 이모티콘·요약, 10개씩 페이지 넘김, 분류·검색) → 누르면 본문 페이지 (큰 이미지, 소제목·목록, 사진, 이전/다음 소식) |
+| gallery.html | 연도별 사진 앨범 목록 (분류별 이모티콘·사진 수·미리보기 줄, 연도 필터·검색) → 누르면 사진 보기 창 (← → 키, 밀어서 넘기기) |
 | contact.html | 연락처·지도 링크 |
 
 공통
@@ -43,8 +43,8 @@ assets/img/news/      소식 대표 이미지·본문 사진
 | 홈 배경 슬라이드 | `assets/img/hero/` | `hero.slides`의 `src`. 가로 1920px 이상(16:9). 글자가 왼쪽에 올라가므로 주제가 오른쪽에 있는 사진이 좋습니다. 장수 제한 없음 |
 | 지도교수 | `assets/img/people/` | `pi.photo` (세로 4:5 권장, 예: 800×1000) |
 | 구성원 | `assets/img/people/` | 각 `members` 항목의 `photo` (얼굴이 가운데 오는 정사각형 권장, 400×400 이상) |
-| 갤러리 | `assets/img/gallery/` | 각 `gallery` 항목의 `photos: ["...jpg", "...jpg"]` (첫 장이 표지, 홈 '최근 활동'에도 쓰임). 설명을 달려면 `{ src: "...jpg", caption: "설명" }` |
-| 소식 대표 이미지 | `assets/img/news/` | 각 `news` 항목의 `image`. 가로 사진이든 포스터·상장 같은 세로 이미지든 그대로 쓸 수 있습니다. 목록 썸네일(16:10)에 보일 부분은 `image: { src: "...jpg", pos: "50% 20%" }` 의 `pos`(가로% 세로%)로 정합니다. 본문 아래 사진은 `photos: [...]` |
+| 갤러리 | `assets/img/gallery/` | 각 `gallery` 항목의 `photos: ["...jpg", "...jpg"]` (첫 장은 홈 '최근 활동' 표지로도 쓰임. 목록 왼쪽 이모티콘은 `emoji: "🎤"`로 바꿀 수 있음). 설명을 달려면 `{ src: "...jpg", caption: "설명" }` |
+| 소식 대표 이미지 | `assets/img/news/` | 각 `news` 항목의 `image`. 본문 맨 위에 크게 나오며, 가로 사진이든 포스터·상장 같은 세로 이미지든 그대로 쓸 수 있습니다. 목록에는 사진 대신 분류별 이모티콘이 나옵니다(`emoji: "🏆"`로 바꿀 수 있음). 본문 아래 사진은 `photos: [...]` |
 
 - 사진이 없거나 경로가 틀리면 이름 첫 글자가 대신 표시됩니다.
 - 슬라이드의 `pos: "68% 50%"`는 휴대폰처럼 좁은 화면에서 보여 줄 위치, `interval`은 넘어가는 간격(ms)입니다.
@@ -61,6 +61,7 @@ assets/img/news/      소식 대표 이미지·본문 사진
 | 논문 추가 | `journals` 맨 위에 추가 → 번호·연도·홈 숫자·홈 논문 카드·검색 자동 반영. `area`를 적으면 해당 연구분야의 대표 논문 후보가 됨 |
 | 학회 논문 추가 | `conferences.international` / `conferences.domestic` 맨 위 (국내 예: `{ t, a: "안종석*, 하창완", v: "학술대회명", loc: "장소", y: 2026, m: 11, kind: "poster" }`). 두 목록은 연도별 한 타임라인으로 합쳐지고 International / Domestic 표시가 붙습니다 |
 | 특허 추가 | `patents` (`s: "reg"` 등록, `s: "app"` 출원) |
+| 프로그램 등록 추가 | `software` 맨 위에 `{ t: "프로그램 이름", no: "C-2027-012345", date: "2027.03.02" }` → 등록번호의 연도별로 묶이고 개수도 자동 반영 (`date`는 없어도 됨) |
 | 소식 추가 | `news` 맨 위에 `{ date: "2027-01-15", cat: "수상", title: "...", image: "assets/img/news/...jpg", summary: "목록 요약", body: ["문단 1", "## 소제목", ["목록 1", "목록 2"], "문단 2"] }` → 10개가 넘으면 다음 페이지가 자동으로 생김 (`meta.newsPerPage`로 개수 변경). 목록 항목을 `"[1] ..."`처럼 번호로 시작하면 번호 목록이 되고, 기사 링크는 `links: [{ text: "중앙일보 기사", url: "https://..." }]` 로 여러 개 달 수 있습니다 |
 | 갤러리 추가 | `gallery` 맨 위에 `{ id: "영문-id", cat: "학회", title, date, place, text, photos: [...] }`, 같은 행사 소식에 `album: "영문-id"`를 적으면 서로 연결 |
 | 과제 추가·종료 | `projects.ongoing` / `projects.completed`. 종료일이 지나거나 `completed`로 옮기면 Completed 페이지(`projects-completed.html`)에 나옵니다 |
