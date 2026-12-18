@@ -75,7 +75,7 @@ assets/img/news/      소식 대표 이미지·본문 사진
 2. 이 폴더의 파일 전체를 업로드합니다 (`index.html`이 맨 위에 오도록, `assets` 폴더 포함).
 3. **Settings → Pages**에서 Source를 `Deploy from a branch`, Branch를 `main` / `(root)`로 저장합니다.
 4. 1~2분 뒤 `https://<계정명>.github.io/irclab/` 주소로 열립니다.
-5. 학교 도메인(예: irclab.kookmin.ac.kr)을 쓰려면 같은 화면의 **Custom domain**에 입력하고, 학교 전산팀에 CNAME 등록을 요청하세요.
+5. 학교 도메인 `irclab.kookmin.ac.kr`은 2026년 12월에 승인·연결되었습니다 (학교 DNS의 CNAME → `soon111719-cmyk.github.io`, 저장소 맨 위 `CNAME` 파일). `CNAME` 파일을 지우거나 바꾸면 도메인 연결이 끊기니 그대로 두세요.
 6. 수정한 파일을 다시 올리면 1~2분 뒤 사이트에 반영됩니다. 방문자의 브라우저는 CSS·JS 파일을 최대 10분 동안 저장해 두므로, `data.js`·`site.js`·`style.css`를 고쳤다면 모든 HTML 파일에 있는 `?v=20261217-2` 같은 버전 표시를 새 값(예: 그날 날짜 `?v=20270115`)으로 한꺼번에 바꿔서 올려 주세요. 그래야 이전에 사이트를 본 사람에게도 새 내용이 바로 보입니다 (편집기의 '폴더 전체에서 바꾸기'를 쓰면 편합니다).
 
 ## 배포 전후에 바꿀 옵션 (data.js → meta)
