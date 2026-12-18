@@ -479,12 +479,14 @@ button.bd:hover,.bd a:hover{color:var(--ink)}
 .ph .nosub{height:clamp(36px,5vw,64px)}
 
 /* ---------- people ---------- */
-.prof{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:clamp(28px,6vw,96px);align-items:start}
-.pcol{position:sticky;top:calc(var(--hh) + 24px)}
+.prof{display:grid;grid-template-columns:minmax(0,384px) minmax(0,1fr);gap:clamp(28px,6vw,96px);align-items:start}
+.pcol{position:sticky;top:calc(var(--hh) + 24px);container-type:inline-size}
 .pcol .ava.pp{max-width:270px;margin-bottom:26px}
 .pcol .role{color:var(--link);font-weight:750;font-size:15px;margin-bottom:14px}
 .pcol .nm{font-size:clamp(32px,9vw,42px);white-space:nowrap}
 .pcol .nm small{font-size:clamp(16px,1.3vw,18px)}
+/* affiliation stays on one line: the size follows the column width (cqi), 14px at most */
+.pcol .ttl{white-space:nowrap;font-size:13px;font-size:min(14px,3.7cqi)}
 @media (max-height:900px){.pcol{position:static}}
 .kv{display:grid;grid-template-columns:76px minmax(0,1fr);gap:9px 16px;margin:26px 0;font-size:15.5px}
 .kv dt{color:var(--ink3);font-weight:650}
@@ -494,7 +496,7 @@ button.bd:hover,.bd a:hover{color:var(--ink)}
 .block{padding-block:32px;border-top:1px solid var(--line)}
 .block:first-child{border-top:0;padding-top:0}
 .block h3{font-size:21px;margin-bottom:18px;letter-spacing:-.025em}
-.block .bio{font-size:clamp(17px,1.35vw,19px);line-height:1.72}
+.block .bio{font-size:clamp(15.5px,1.2vw,16px);line-height:1.75}
 .block .bio+.bio{margin-top:.9em}
 .block .blead{font-size:clamp(19px,1.5vw,21px);font-weight:780;letter-spacing:-.02em;margin-bottom:12px}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
@@ -510,6 +512,7 @@ button.bd:hover,.bd a:hover{color:var(--ink)}
 .rows li{display:grid;grid-template-columns:156px minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px solid var(--line);font-size:15.5px}
 .rows li:last-child{border-bottom:1px solid var(--line)}
 .rows li span{color:var(--ink3);font-variant-numeric:tabular-nums;font-weight:650}
+.rows li small{display:block;margin-top:2px;color:var(--ink2);font-size:13.5px;line-height:1.5}
 @media (max-width:960px){.prof{grid-template-columns:1fr}.pcol{position:static}.pcol .ava.pp{max-width:240px}.two{grid-template-columns:1fr}}
 @media (max-width:520px){.rows li{grid-template-columns:1fr;gap:2px}}
 .filt{display:flex;flex-wrap:wrap;gap:6px}

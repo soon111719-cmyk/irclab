@@ -143,7 +143,7 @@ window.LAB = {
     interests: ["Motion control", "Input shaping", "Magnetic levitation", "Mechatronics", "AI-based control"],
     /* bio: 홈 화면 '지도교수' 칸에 보이는 짧은 소개 */
     bio: "Before joining Kookmin University in 2025, he spent over ten years as a senior researcher in the Department of AI Machinery at the Korea Institute of Machinery & Materials (KIMM), and taught at the UST-KIMM School. He received his Ph.D. and M.S. in mechanical engineering from KAIST.",
-    /* about: People 페이지 About 칸. lead 는 첫 줄, text 는 문단 목록 */
+    /* about: People 페이지 소개 칸. lead 는 굵은 첫 줄, text 는 문단 목록 */
     about: {
       lead: "Prof. Chang-Wan Ha",
       text: [
@@ -163,39 +163,39 @@ window.LAB = {
       ["2008.02 – 2010.01", "M.S.", "Mechanical Engineering, KAIST"],
       ["2004.03 – 2008.02", "B.S.", "Mechanical Engineering, Handong Global University"]
     ],
+    /* activities, awards: [기간 또는 연도, 영문, 한글 설명]. 한글 설명은 작은 글씨로 아랫줄에 표시되고, 비워도 됩니다. */
     activities: [
-      ["2026 – present", "Academic Director, Korean Society of Mechanical Engineers (KSME)"],
-      ["2024.07 – present", "Council Member, KSME"],
-      ["2015 – present", "Director (general affairs, finance, business), KSME Dynamics, Control & Robotics Division"],
-      ["2026 – present", "Editorial Director, KSME Education Division"],
-      ["2026.07 –", "Associate Editor, Journal of Mechanical Science and Technology (Springer)"],
-      ["", "Steering Committee Member, ICROS Control Theory Research Group"],
-      ["2026.01 – present", "Director, Sunin Cactus Foundation"],
-      ["2026.01 – present", "Faculty Advisor, KRONE (Kookmin University student aviation club)"]
+      ["2026 – present", "Director, Korean Society of Mechanical Engineers (KSME)", "대한기계학회 학술이사"],
+      ["2024.07 – present", "Council Member, KSME", "대한기계학회 평의원"],
+      ["2015 – present", "Director, Dynamics, Control, and Robotics Division, KSME", "대한기계학회 동역학·제어·로봇 부문 총무이사"],
+      ["2026 – present", "Director, Education Division, KSME", "대한기계학회 교육부문 편집이사"],
+      ["2026.07 – present", "Associate Editor, Journal of Mechanical Science and Technology (JMST)", "JMST 부편집인"],
+      ["2026 – present", "Board Member, Seonin Scholarship Foundation", "선인장학재단 등기이사"],
+      ["2026 – present", "Faculty Advisor, KRONE, Kookmin University", "국민대 자작항공동아리 KRONE 지도교수"]
     ],
     awards: [
-      ["2026", "Teaching Excellence Award, College of Engineering, Kookmin University"],
-      ["2026", "Young Scholar Award, KSME Dynamics, Control & Robotics Division"],
-      ["2026", "Encouragement Award, KSME–SEMES Open Innovation Challenge"],
-      ["2024", "Service Award, Defense Rapid Acquisition Technology Research Institute"],
-      ["2024", "Excellent Lecture Award, UST"],
-      ["2024", "Institutional Contribution Award, KIMM"],
-      ["2023", "Industry–Academia–Research Cooperation Award, Commissioner of the Korean Intellectual Property Office"],
-      ["2023, 2022, 2020", "Intellectual Property Award, KIMM"],
-      ["2022, 2021, 2018", "Outstanding Achievement Award, KIMM"],
-      ["2021", "Top 100 National R&D Achievements, Minister of Science and ICT Commendation"],
-      ["2019", "Young Researcher Award, KIMM"],
-      ["2019", "Best Paper Award, KSME"],
-      ["2019, 2016", "Excellent Paper Award, KSME"],
-      ["2018", "Chairman's Commendation, National Research Council of Science & Technology"],
-      ["2017", "Albert Nelson Marquis Lifetime Achievement Award"],
-      ["2017 – 2021", "Listed in Marquis Who's Who in the World"],
-      ["2015", "Young Researcher Award, KSME Dynamics & Control Division"],
-      ["2014", "Excellent Paper Award, KSMTE"],
-      ["2010", "Excellent Paper Award, Dept. of Mechanical Engineering, KAIST"],
-      ["2010", "Excellent Research Award, Dept. of Mechanical Engineering, KAIST"],
-      ["2008", "President's Commendation, Handong Global University"],
-      ["2004", "Commendation, Member of the National Assembly"]
+      ["2026", "Outstanding Teaching Award, College of Engineering, Kookmin University", "국민대학교 공과대학 교육부문 우수교수상"],
+      ["2026", "Rising Star Award, Dynamics, Control, and Robotics Division, KSME", "대한기계학회 동역학·제어·로봇 신진 학술상"],
+      ["2026", "Award, KSME–SEMES Open Innovation Challenge", "KSME-SEMES 오픈이노베이션 챌린지 장려상"],
+      ["2024", "Award, Defense Rapid Acquisition Technology Research Institute (DRATRI)", "국방신속획득기술연구원 공로상"],
+      ["2024", "Outstanding Teaching Award, University of Science & Technology (UST)", "UST 우수강의상"],
+      ["2024", "Award, Korea Institute of Machinery & Materials (KIMM)", "KIMM 기관발전공로상"],
+      ["2023", "Award, Korean Intellectual Property Office (KIPO)", "산학연 협력유공자 포상 (특허청장상)"],
+      ["2023 / 2022 / 2020", "Intellectual Property Award, KIMM", "KIMM 지식재산권상"],
+      ["2022 / 2021 / 2018", "Outstanding Achievement Award, KIMM", "KIMM 성과우수상"],
+      ["2021", "Top 100 National R&D Achievements, Ministry of Science and ICT (MSIT)", "국가연구개발 우수성과 100선 (과기부 장관상)"],
+      ["2019", "Young Researcher Award, KIMM", "KIMM 젊은연구자상"],
+      ["2019", "Best Paper Award, KSME", "KSME 최우수논문상"],
+      ["2019 / 2016", "Excellent Paper Award, KSME", "KSME 우수논문상"],
+      ["2018", "Chairman’s Commendation, National Research Council of Science & Technology (NST)", "국가과학기술연구회 이사장 포상"],
+      ["2017 – 2021", "Listed in Marquis Who’s Who in the World", ""],
+      ["2017", "Albert Nelson Marquis Lifetime Achievement Award, Marquis Who’s Who", ""],
+      ["2015", "Young Researcher Award, Division of Dynamics and Control, KSME", "KSME 동역학 및 제어 부문 젊은연구자상"],
+      ["2014", "Excellent Paper Award, Korean Society of Manufacturing Technology Engineers (KSMTE)", "KSMTE 우수논문상"],
+      ["2010", "Excellent Paper Award, Dept. of Mechanical Engineering, KAIST", "KAIST 기계공학과 우수논문상"],
+      ["2010", "Excellent Research Award, Dept. of Mechanical Engineering, KAIST", "KAIST 기계공학과 우수연구상"],
+      ["2008", "Chairman’s Commendation, Handong Global University", "한동대학교 이사장상 표창"],
+      ["2004", "Commendation, Member of the National Assembly", "정의화 국회의원 표창"]
     ]
   },
 
