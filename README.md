@@ -14,8 +14,8 @@
 | projects.html | 진행 과제 표 + 기간 타임라인 (완료 과제 `projects-completed.html`는 표만) |
 | teaching.html | 강의 |
 | news.html | 소식 목록 (분류별 이모티콘·요약, 10개씩 페이지 넘김, 분류·검색) → 누르면 본문 페이지 (큰 이미지, 소제목·목록, 사진, 이전/다음 소식) |
-| gallery.html | 연도별 사진 앨범 목록 (분류별 이모티콘·사진 수·미리보기 줄, 연도 필터·검색) → 누르면 사진 보기 창 (← → 키, 밀어서 넘기기) |
-| contact.html | 연락처·지도 링크 |
+| gallery.html | 사진 앨범 카드 목록 (표지 사진·제목·날짜·사진 수, 최근 날짜부터, 연도 필터·검색) → 카드를 누르면 그 앨범의 사진 페이지 → 사진을 누르면 크게 보기 (← → 키, 밀어서 넘기기) |
+| contact.html | 연락처·캠퍼스 사진·지도 링크 |
 
 공통
 - 위쪽 메뉴는 떠 있는 캡슐 모양입니다. 홈에서는 배경 사진 위에 투명하게 있다가 스크롤하면 흰색으로 바뀝니다.
@@ -33,6 +33,7 @@ assets/img/logo/      연구실 로고(SVG: 색상·흰색, 글자 줄 포함·�
 assets/img/hero/      홈 배경 슬라이드 이미지
 assets/img/people/    교수·구성원 사진
 assets/img/gallery/   갤러리 사진
+assets/img/contact/   Contact 페이지 캠퍼스 사진
 assets/img/news/      소식 대표 이미지·본문 사진
 ```
 
@@ -43,7 +44,7 @@ assets/img/news/      소식 대표 이미지·본문 사진
 | 홈 배경 슬라이드 | `assets/img/hero/` | `hero.slides`의 `src`. 가로 1920px 이상(16:9). 글자가 왼쪽에 올라가므로 주제가 오른쪽에 있는 사진이 좋습니다. 장수 제한 없음 |
 | 지도교수 | `assets/img/people/` | `pi.photo` (세로 4:5 권장, 예: 800×1000) |
 | 구성원 | `assets/img/people/` | 각 `members` 항목의 `photo` (세로 4:5, 600×750 권장. 다른 구성원 사진과 머리 크기·위치를 비슷하게 맞추면 보기 좋습니다) |
-| 갤러리 | `assets/img/gallery/` | 각 `gallery` 항목의 `photos: ["...jpg", "...jpg"]` (첫 장은 홈 '최근 활동' 표지로도 쓰임. 목록 왼쪽 이모티콘은 `emoji: "🎤"`로 바꿀 수 있음). 설명을 달려면 `{ src: "...jpg", caption: "설명" }` |
+| 갤러리 | `assets/img/gallery/` | 각 `gallery` 항목의 `photos: ["...jpg", "...jpg"]` (첫 장이 앨범 카드 표지와 홈 '최근 활동' 표지가 됨. 사진이 없는 앨범의 표지 이모티콘은 `emoji: "🎤"`로 바꿀 수 있음). 설명·표지 위치를 정하려면 `{ src: "...jpg", caption: "설명", pos: "50% 30%" }` (pos = 표지에 보일 위치, 가로% 세로%). 긴 변 1800px 정도로 줄여서 올리기 |
 | 소식 대표 이미지 | `assets/img/news/` | 각 `news` 항목의 `image`. 본문 맨 위에 크게 나오며, 가로 사진이든 포스터·상장 같은 세로 이미지든 그대로 쓸 수 있습니다. 목록에는 사진 대신 분류별 이모티콘이 나옵니다(`emoji: "🏆"`로 바꿀 수 있음). 본문 아래 사진은 `photos: [...]` |
 
 - 사진이 없거나 경로가 틀리면 이름 첫 글자가 대신 표시됩니다.
@@ -63,7 +64,7 @@ assets/img/news/      소식 대표 이미지·본문 사진
 | 특허 추가 | `patents` (`s: "reg"` 등록, `s: "app"` 출원) |
 | 프로그램 등록 추가 | `software` 맨 위에 `{ t: "프로그램 이름", no: "C-2027-012345", date: "2027.03.02" }` → 등록번호의 연도별로 묶이고 개수도 자동 반영 (`date`는 없어도 됨) |
 | 소식 추가 | `news` 맨 위에 `{ date: "2027-01-15", cat: "수상", title: "...", image: "assets/img/news/...jpg", summary: "목록 요약", body: ["문단 1", "## 소제목", ["목록 1", "목록 2"], "문단 2"] }` → 10개가 넘으면 다음 페이지가 자동으로 생김 (`meta.newsPerPage`로 개수 변경). 목록 항목을 `"[1] ..."`처럼 번호로 시작하면 번호 목록이 되고, 기사 링크는 `links: [{ text: "중앙일보 기사", url: "https://..." }]` 로 여러 개 달 수 있습니다 |
-| 갤러리 추가 | `gallery` 맨 위에 `{ id: "영문-id", cat: "학회", title, date, place, text, photos: [...] }`, 같은 행사 소식에 `album: "영문-id"`를 적으면 서로 연결 |
+| 갤러리 추가 | `gallery`에 `{ id: "영문-id", cat: "학회", title, date: "2026.12.10", place, text, photos: [...] }` 추가 (적는 순서와 상관없이 날짜가 최근인 앨범부터 표시). 같은 날짜·같은 행사 사진은 새 앨범을 만들지 말고 기존 앨범의 `photos`에 추가. 같은 행사 소식에 `album: "영문-id"`를 적으면 서로 연결 |
 | 과제 추가·종료 | `projects.ongoing` / `projects.completed`. 종료일이 지나거나 `completed`로 옮기면 Completed 페이지(`projects-completed.html`)에 나옵니다 |
 | 사사 문구 | 각 과제에 `ack: { ko: "이 성과는 …", en: "This work was supported by …" }` → 표에 Acknowledgment 버튼이 생기고 국·영문을 각각 복사할 수 있습니다 |
 
@@ -86,9 +87,10 @@ python -m http.server 8000
 3. **Settings → Pages**에서 Source를 `Deploy from a branch`, Branch를 `main` / `(root)`로 저장합니다.
 4. 1~2분 뒤 `https://<계정명>.github.io/irclab/` 주소로 열립니다.
 5. 학교 도메인 `irclab.kookmin.ac.kr`은 2026년 12월에 승인·연결되었습니다 (학교 DNS의 CNAME → `soon111719-cmyk.github.io`, 저장소 맨 위 `CNAME` 파일). `CNAME` 파일을 지우거나 바꾸면 도메인 연결이 끊기니 그대로 두세요.
-6. 수정한 파일을 다시 올리면 1~2분 뒤 사이트에 반영됩니다. 방문자의 브라우저는 CSS·JS 파일을 최대 10분 동안 저장해 두므로, `data.js`·`site.js`·`style.css`를 고쳤다면 모든 HTML 파일에 있는 `?v=20261217-2` 같은 버전 표시를 새 값(예: 그날 날짜 `?v=20270115`)으로 한꺼번에 바꿔서 올려 주세요. 그래야 이전에 사이트를 본 사람에게도 새 내용이 바로 보입니다 (편집기의 '폴더 전체에서 바꾸기'를 쓰면 편합니다).
+6. 수정한 파일을 다시 올리면 1~2분 뒤 사이트에 반영됩니다. 방문자의 브라우저는 CSS·JS 파일을 최대 10분 동안 저장해 두므로, `data.js`·`site.js`·`style.css`를 고쳤다면 모든 HTML 파일에 있는 `?v=20261218` 같은 버전 표시를 새 값(예: 그날 날짜 `?v=20270115`)으로 한꺼번에 바꿔서 올려 주세요. 그래야 이전에 사이트를 본 사람에게도 새 내용이 바로 보입니다 (편집기의 '폴더 전체에서 바꾸기'를 쓰면 편합니다).
 
 ## 배포 전후에 바꿀 옵션 (data.js → meta)
 
 - `showReviewTags: false` → "확인 필요" 표시와 Past members 예시 안내를 숨김 (Past members가 비어 있으면 그 칸도 숨겨짐)
 - `embedMap: true` → Contact 페이지에 구글 지도 표시
+- `campusPhoto: { src, caption, pos }` → Contact 페이지 연락처 아래 사진 (이 줄을 지우면 사진 없이 표시)

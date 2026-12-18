@@ -24,6 +24,7 @@ window.LAB = {
     embedMap: false,          // 배포 후 true 로 바꾸면 Contact 페이지에 구글 지도가 표시됩니다
     showReviewTags: false,    // true 로 바꾸면 "확인 필요" 표시가 보입니다
     newsPerPage: 10,          // News 한 페이지에 보일 소식 수
+    campusPhoto: { src: "assets/img/contact/kookmin-campus.jpg", caption: "국민대학교 캠퍼스", pos: "50% 52%" },   // Contact 페이지 사진 (지우면 사진 없이 표시)
     links: {
       univ: "https://www.kookmin.ac.kr/",
       youtube: "https://www.youtube.com/channel/UCiHJsom72LHaCY4tyUuJLcA",
@@ -490,16 +491,27 @@ window.LAB = {
   ],
 
   /* ---------------- Gallery (사진 앨범) ----------------
-     앨범 하나 = 행사 하나. 연도별로 묶여 최신 순으로 표시됩니다. id 는 영문·숫자·하이픈만.
+     앨범 하나 = 행사 하나. 날짜가 최근인 앨범부터 카드로 표시되고, 카드를 누르면 그 앨범의 사진이 나옵니다.
+     같은 날짜·같은 행사의 사진은 새 앨범을 만들지 말고 기존 앨범의 photos 에 추가하세요.
+     id 는 영문·숫자·하이픈만.   date: "2026.11.11–14" 또는 "2026.12.10" 형식 (이 순서로 정렬됩니다)
      cat: 분류 (학회 / 수상 / 행사 ...)   place: 장소   text: 한 줄 설명
-     emoji: 왼쪽 이모티콘. 비워 두면 분류별 기본값 (학회 🎤, 수상 🏆, 행사 🎉, 그 밖 📷)
-     photos: 사진 경로 목록. 첫 장이 표지가 되고, 누르면 크게 넘겨 볼 수 있습니다. 첫 장은 홈 '최근 활동'에도 쓰입니다.
+     emoji: 사진이 없는 앨범의 표지 이모티콘. 비워 두면 분류별 기본값 (학회 🎤, 수상 🏆, 행사 🎉, 그 밖 📷)
+     photos: 사진 목록. 첫 장이 카드 표지가 되고 홈 '최근 활동'에도 쓰입니다.
      예) photos: ["assets/img/gallery/ksme-2026-fall-1.jpg", "assets/img/gallery/ksme-2026-fall-2.jpg"]
-         사진마다 설명을 달려면 { src: "...jpg", caption: "포스터 발표" } 처럼 적습니다. */
+         설명·표지 위치를 정하려면 { src: "...jpg", caption: "포스터 발표", pos: "50% 30%" } 처럼 적습니다.
+         pos 는 표지(가로로 긴 칸)에 보여 줄 위치: "가로% 세로%", 세로가 0% 면 사진 위쪽, 100% 면 아래쪽 */
   gallery: [
-    { id: "ksme-2026-fall", cat: "학회", title: "2026년도 대한기계학회 추계학술대회", date: "2026.11.11–14", place: "제주 ICC", text: "구두 발표 2편, 포스터 발표 3편", photos: [] },
-    { id: "ksme-2026-spring", cat: "학회", title: "2026년도 대한기계학회 춘계학술대회", date: "2026.04.22–24", place: "", text: "동역학·제어·로봇 부문, 논문 4편 발표", photos: [] },
-    { id: "ksme-2025-fall", cat: "학회", title: "2025년도 대한기계학회 추계학술대회", date: "2025.12.10–13", place: "", text: "", photos: [] }
+    { id: "christmas-tree-2026", cat: "행사", title: "연구실 크리스마스 트리 설치", date: "2026.12.10", place: "공학관 328호", text: "",
+      photos: [{ src: "assets/img/gallery/2026-12-10-christmas-tree.jpg", pos: "50% 55%" }] },
+    { id: "ksme-2026-fall", cat: "학회", title: "2026년도 대한기계학회 추계학술대회", date: "2026.11.11–14", place: "제주 ICC", text: "구두 발표 2편, 포스터 발표 3편",
+      photos: [{ src: "assets/img/gallery/ksme-2026-fall-1.jpg", caption: "포스터 발표 (11월 13일)", pos: "50% 20%" }] },
+    { id: "hiking-2026", cat: "행사", title: "연구실 단합 등산", date: "2026.06.18", place: "", text: "",
+      photos: [{ src: "assets/img/gallery/2026-06-18-hiking.jpg", pos: "50% 50%" }] },
+    { id: "ksme-2026-spring", cat: "학회", title: "2026년도 대한기계학회 춘계학술대회", date: "2026.04.22–24", place: "경주", text: "동역학·제어·로봇 부문, 논문 4편 발표",
+      photos: [{ src: "assets/img/gallery/ksme-2026-spring-1.jpg", caption: "경주 첨성대 앞에서", pos: "50% 78%" }] },
+    { id: "ksme-2025-fall", cat: "학회", title: "2025년도 대한기계학회 추계학술대회", date: "2025.12.10–13", place: "", text: "", photos: [] },
+    { id: "urop-2025-summer", cat: "행사", title: "여름방학 UROP", date: "2025.07.23", place: "", text: "",
+      photos: [{ src: "assets/img/gallery/2025-07-23-urop.jpg", caption: "전자 키트 실습", pos: "50% 30%" }] }
   ],
 
   /* ---------------- Join us ---------------- */

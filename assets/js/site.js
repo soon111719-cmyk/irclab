@@ -354,10 +354,15 @@
   const pcap = p => (p && typeof p === 'object' && p.caption) || '';
   const pvid = p => (p && typeof p === 'object' && p.video) || '';
 
+  const ppos = p => (p && typeof p === 'object' && p.pos) || '';
+  const pstyle = p => ppos(p) ? ` style="object-position:${esc(ppos(p))}"` : '';
+  /* albums, newest first (dates are written "2026.11.11–14", so text order is date order) */
+  const albums = () => (L.gallery || []).map((a, i) => ({ a, i })).sort((x, y) => String(y.a.date || '').localeCompare(String(x.a.date || '')) || x.i - y.i).map(x => x.a);
+
   /* gallery tiles (home) */
   const gtile = (a, i) => {
-    const ph = psrc((a.photos || [])[0]);
-    return `<a class="gt${ph ? ' has' : ' tone' + (i % 3)}" href="gallery.html#${esc(a.id)}">${ph ? `<img src="${esc(ph)}" alt="" loading="lazy" decoding="async">` : ''}<span class="gd">${esc(a.date)}${a.place ? ' · ' + esc(a.place) : ''}</span><b>${esc(a.title)}</b>${a.text ? `<small>${esc(a.text)}</small>` : ''}</a>`;
+    const p0 = (a.photos || [])[0], ph = psrc(p0);
+    return `<a class="gt${ph ? ' has' : ' tone' + (i % 3)}" href="gallery.html#${esc(a.id)}">${ph ? `<img src="${esc(ph)}" alt="" loading="lazy" decoding="async"${pstyle(p0)}>` : ''}<span class="gd">${esc(a.date)}${a.place ? ' · ' + esc(a.place) : ''}</span><b>${esc(a.title)}</b>${a.text ? `<small>${esc(a.text)}</small>` : ''}</a>`;
   };
 
   /* news: paragraphs, "## subheading" and [list] items */
@@ -553,7 +558,7 @@
 
     const N = L.news || [];
     put('home-news', N.slice(0, 5).map((n, i) => `<li><a href="news.html#${nid(i)}"><time datetime="${esc(n.date)}">${esc(ymd(n.date))}</time><div><span class="ctag">${esc(n.cat)}</span><b>${esc(n.title)}</b></div></a></li>`).join(''));
-    const GA = L.gallery || [];
+    const GA = albums();
     put('home-act', GA.slice(0, 3).map(gtile).join('') + '<a class="gt all" href="gallery.html"><b>Gallery</b><span>모든 활동 보기 →</span></a>');
 
     const j = L.join;
@@ -826,32 +831,50 @@
   };
 
   R.gallery = () => {
-    const A = (L.gallery || []).map((a, i) => ({ ...a, i, y: String(a.date || '').slice(0, 4), ph: a.photos || [] }));
+    const A = albums().map((a, i) => ({ ...a, i, y: String(a.date || '').slice(0, 4), ph: a.photos || [] }));
     const N = L.news || [];
-    const wrap = $('#albums'), gq = $('#gq'), gc = $('#gcount');
+    const wrap = $('#albums'), gq = $('#gq'), gc = $('#gcount'), listW = $('#glistwrap'), view = $('#gview');
     if (!wrap) return;
-    let yr = '', q = '';
+    const baseTitle = document.title;
+    let yr = '', q = '', cur = null;
     const ys = [...new Set(A.map(a => a.y).filter(Boolean))].sort().reverse();
     const gf = put('gfilt', ['', ...ys].map(y => `<button class="fbtn" type="button" data-y="${y}" aria-pressed="${!y}">${y || '전체'}<em>${y ? A.filter(a => a.y === y).length : A.length}</em></button>`).join(''));
     const viewSet = a => ({ title: a.title, meta: [[IC.cal, a.date], [IC.pin, a.place], [IC.tag, a.cat]], photos: a.ph });
-    const rowA = a => {
-      const n = a.ph.length;
-      const k = N.findIndex(x => x.album === a.id);
-      /* up to five small photos; past five, four and a "+n" box */
-      const strip = (n > 5 ? a.ph.slice(0, 4) : a.ph).map(p => `<img src="${esc(psrc(p))}" alt="" loading="lazy" decoding="async">`).join('') + (n > 5 ? `<span class="more-n">+${n - 4}</span>` : '');
-      const meta = `${a.cat ? `<span class="gtag">${esc(a.cat)}</span>` : ''}<span>${esc(a.date)}</span>${a.place ? `<span>${esc(a.place)}</span>` : ''}<span>${n ? `사진 ${n}장` : '사진 준비 중'}</span>`;
-      const body = `${emo(a, '📷')}<div class="gbd"><h3 class="gtt">${esc(a.title)}</h3><p class="gmt">${meta}</p>${a.text ? `<p class="gx">${esc(a.text)}</p>` : ''}${strip ? `<div class="gstrip">${strip}</div>` : ''}</div>`;
-      if (n) return `<article class="grow" id="${esc(a.id)}" data-a="${a.i}" role="button" tabindex="0" aria-label="${esc(a.title)}, 사진 ${n}장 열기">${body}<span class="gob">${IC.max}<span>열기</span></span></article>`;
-      return `<article class="grow off" id="${esc(a.id)}">${body}${k >= 0 ? `<a class="gob" href="news.html#${nid(k)}">소식 보기 <i>→</i></a>` : ''}</article>`;
+    /* one card per album: cover photo, title, date and how many photos */
+    const card = a => {
+      const n = a.ph.length, p0 = a.ph[0];
+      const cover = n ? `<span class="gcv"><img src="${esc(psrc(p0))}" alt="" loading="lazy" decoding="async"${pstyle(p0)}></span>` : `<span class="gcv none" aria-hidden="true">${esc(a.emoji || EMO[a.cat] || '📷')}</span>`;
+      return `<a class="gcard" id="${esc(a.id)}" href="#${esc(a.id)}">${cover}<span class="gcb"><b class="gct">${esc(a.title)}</b><span class="gcm"><span>${esc(a.date)}${a.place ? ' · ' + esc(a.place) : ''}</span><span class="npc">${IC.img}${n ? n : '준비 중'}</span></span></span></a>`;
     };
     const draw = () => {
       const F = A.filter(a => (!yr || a.y === yr) && (!q || [a.title, a.cat, a.place, a.text, a.date].join(' ').toLowerCase().includes(q)));
-      const groups = new Map();
-      F.forEach(a => { if (!groups.has(a.y)) groups.set(a.y, []); groups.get(a.y).push(a); });
-      wrap.innerHTML = F.length ? [...groups.entries()].sort((x, z) => z[0].localeCompare(x[0])).map(([y, arr]) => `<section class="gy" aria-label="${esc(y)}"><h2 class="gyh">${esc(y || '—')}<em>${arr.length}</em></h2><div class="glist">${arr.map(rowA).join('')}</div></section>`).join('') : '<div class="empty"><b>찾는 앨범이 없습니다.</b>다른 연도나 검색어를 골라 보세요.</div>';
+      wrap.innerHTML = F.length ? `<div class="gcards">${F.map(card).join('')}</div>` : '<div class="empty"><b>찾는 앨범이 없습니다.</b>다른 연도나 검색어를 골라 보세요.</div>';
       if (gc) gc.textContent = `앨범 ${F.length}개 · 사진 ${F.reduce((t, a) => t + a.ph.length, 0)}장`;
     };
-    draw();
+    /* one album: its photos in two columns, each opening the photo viewer */
+    const showAlbum = a => {
+      cur = a;
+      const n = a.ph.length, k = N.findIndex(x => x.album === a.id);
+      document.title = `${a.title} | Gallery | IRC Lab`;
+      const meta = `${a.cat ? `<span class="ctag">${esc(a.cat)}</span>` : ''}<span>${esc(a.date)}</span>${a.place ? `<span>${esc(a.place)}</span>` : ''}<span class="npc">${IC.img}${n ? `사진 ${n}장` : '사진 준비 중'}</span>`;
+      const pics = n ? `<div class="gphs${n === 1 ? ' n1' : ''}">${a.ph.map((p, j) => `<figure><button type="button" data-k="${j}" aria-label="사진 ${j + 1} 크게 보기"><img src="${esc(psrc(p))}" alt="${esc(pcap(p) || a.title)}" loading="lazy" decoding="async"></button>${pcap(p) ? `<figcaption>${esc(pcap(p))}</figcaption>` : ''}</figure>`).join('')}</div>` : '<div class="empty"><b>사진을 준비하고 있습니다.</b>곧 올릴 예정입니다.</div>';
+      view.innerHTML = `<div class="nback"><a href="#" data-back>${IC.left}<span>목록으로 돌아가기</span></a></div><header class="nhd"><div class="nmeta">${meta}</div><h2>${esc(a.title)}</h2>${a.text ? `<p class="gx">${esc(a.text)}</p>` : ''}</header>${pics}<div class="nact">${k >= 0 ? `<a class="btn line sm" href="news.html#${nid(k)}">관련 소식 보기 <i>→</i></a>` : ''}<a class="btn line sm" href="#" data-back>목록으로</a></div>`;
+      listW.hidden = true; view.hidden = false;
+      view.scrollIntoView({ behavior: 'auto', block: 'start' });
+    };
+    const showList = back => {
+      const was = cur; cur = null;
+      document.title = baseTitle;
+      if (view) view.hidden = true;
+      if (listW) listW.hidden = false;
+      draw();
+      const c = back && was ? document.getElementById(was.id) : null;
+      if (c) { c.scrollIntoView({ block: 'center' }); c.focus({ preventScroll: true }); }
+    };
+    const route = first => {
+      const a = A.find(x => x.id === decodeURIComponent(location.hash.slice(1)));
+      if (a && view && listW) showAlbum(a); else showList(!first);
+    };
     if (gf) gf.addEventListener('click', e => {
       const b = e.target.closest('[data-y]'); if (!b) return;
       yr = b.dataset.y;
@@ -859,25 +882,22 @@
       draw();
     });
     if (gq) gq.addEventListener('input', () => { q = gq.value.trim().toLowerCase(); draw(); });
-    const openRow = r => { const a = A[+r.dataset.a]; if (a) PV.open(viewSet(a), 0); };
-    wrap.addEventListener('click', e => { if (e.target.closest('a')) return; const r = e.target.closest('.grow[data-a]'); if (r) openRow(r); });
-    wrap.addEventListener('keydown', e => { const r = e.target.closest('.grow[data-a]'); if (r && e.target === r && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openRow(r); } });
-    const deep = () => {
-      const a = A.find(x => x.id === decodeURIComponent(location.hash.slice(1)));
-      if (!a) return;
-      const r = document.getElementById(a.id);
-      if (r) { r.scrollIntoView({ block: 'center' }); r.classList.add('hl'); setTimeout(() => r.classList.remove('hl'), 2400); }
-      if (a.ph.length) PV.open(viewSet(a), 0);
-    };
-    window.addEventListener('hashchange', deep);
-    deep();
+    if (view) view.addEventListener('click', e => {
+      if (e.target.closest('[data-back]')) { e.preventDefault(); try { history.pushState(null, '', location.pathname + location.search); } catch (err) { location.hash = ''; } route(false); return; }
+      const b = e.target.closest('[data-k]');
+      if (b && cur) PV.open(viewSet(cur), +b.dataset.k);
+    });
+    window.addEventListener('hashchange', () => route(false));
+    window.addEventListener('popstate', () => route(false));
+    route(true);
   };
 
   R.contact = () => {
     const place = '국민대학교 공학관';
     const nv = `https://map.naver.com/p/search/${encodeURIComponent(place)}`;
     const kk = `https://map.kakao.com/?q=${encodeURIComponent(place)}`;
-    put('contact', `<div><dl class="kv"><dt>Lab</dt><dd>${esc(M.nameEn)}<small>${esc(M.nameKo)}</small></dd><dt>PI</dt><dd>Prof. ${esc(L.pi.nameEn)}<small>${esc(L.pi.nameKo)} 교수</small></dd><dt>Email</dt><dd><a href="mailto:${esc(M.email)}">${esc(M.email)}</a></dd><dt>Phone</dt><dd>${esc(M.phone)}<small>${esc(M.phoneIntl)}</small></dd><dt>Address</dt><dd>${esc(M.addressKo)}<small>${esc(M.addressEn)}</small></dd></dl></div><div><div class="mapc"><div class="k">Find us · 오시는 길</div><b>${esc(M.univKo)} 공학관 328호</b><span>${M.lat.toFixed(4)}° N, ${M.lng.toFixed(4)}° E</span><div class="btns">${ext(gmap, 'Google Maps ↗', 'btn solid sm')}${ext(nv, 'Naver Map ↗', 'btn line sm')}${ext(kk, 'Kakao Map ↗', 'btn line sm')}</div>${M.embedMap ? `<iframe class="mapf" title="Map of ${esc(M.univEn)}" loading="lazy" src="https://www.google.com/maps?q=${M.lat},${M.lng}&z=17&output=embed"></iframe>` : ''}</div><div class="jc"><h3>Join us</h3><p>${esc(L.join.en)}</p><p style="margin-top:6px">${esc(L.join.ko)}</p><div class="btns">${ext(M.links.recruit, 'Application form ↗', 'btn white')}</div></div></div>`);
+    const cp = psrc(M.campusPhoto) ? M.campusPhoto : null;
+    put('contact', `<div><dl class="kv"><dt>Lab</dt><dd>${esc(M.nameEn)}<small>${esc(M.nameKo)}</small></dd><dt>PI</dt><dd>Prof. ${esc(L.pi.nameEn)}<small>${esc(L.pi.nameKo)} 교수</small></dd><dt>Email</dt><dd><a href="mailto:${esc(M.email)}">${esc(M.email)}</a></dd><dt>Phone</dt><dd>${esc(M.phone)}<small>${esc(M.phoneIntl)}</small></dd><dt>Address</dt><dd>${esc(M.addressKo)}<small>${esc(M.addressEn)}</small></dd></dl>${cp ? `<figure class="cph"><img src="${esc(psrc(cp))}" alt="${esc(pcap(cp) || M.univKo + ' 캠퍼스')}" loading="lazy" decoding="async"${pstyle(cp)}>${pcap(cp) ? `<figcaption>${IC.pin}${esc(pcap(cp))}</figcaption>` : ''}</figure>` : ''}</div><div><div class="mapc"><div class="k">Find us · 오시는 길</div><b>${esc(M.univKo)} 공학관 328호</b><span>${M.lat.toFixed(4)}° N, ${M.lng.toFixed(4)}° E</span><div class="btns">${ext(gmap, 'Google Maps ↗', 'btn solid sm')}${ext(nv, 'Naver Map ↗', 'btn line sm')}${ext(kk, 'Kakao Map ↗', 'btn line sm')}</div>${M.embedMap ? `<iframe class="mapf" title="Map of ${esc(M.univEn)}" loading="lazy" src="https://www.google.com/maps?q=${M.lat},${M.lng}&z=17&output=embed"></iframe>` : ''}</div><div class="jc"><h3>Join us</h3><p>${esc(L.join.en)}</p><p style="margin-top:6px">${esc(L.join.ko)}</p><div class="btns">${ext(M.links.recruit, 'Application form ↗', 'btn white')}</div></div></div>`);
   };
 
   (R[page] || (() => {}))();
