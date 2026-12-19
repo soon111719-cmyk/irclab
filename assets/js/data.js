@@ -516,7 +516,7 @@ window.LAB = {
       photos: [{ src: "assets/img/gallery/ksme-2026-fall-1.jpg", caption: "포스터 발표 (11월 13일)", pos: "50% 20%" }] },
     { id: "hiking-2026", cat: "행사", title: "연구실 단합 등산", date: "2026.06.18", place: "", text: "",
       photos: [{ src: "assets/img/gallery/2026-06-18-hiking.jpg", pos: "50% 50%" }] },
-    { id: "ksme-2026-spring", cat: "학회", title: "2026년도 대한기계학회 춘계학술대회", date: "2026.04.22–26", place: "경주 The K 호텔", text: "동역학·제어·로봇 부문, 논문 4편 발표",
+    { id: "ksme-2026-spring", cat: "학회", title: "2026년도 대한기계학회 춘계학술대회", date: "2026.04.22–26", place: "경주 The K 호텔", text: "동역학·제어·로봇 부문, 포스터 발표 3편",
       photos: [{ src: "assets/img/gallery/ksme-2026-spring-1.jpg", caption: "경주 첨성대 앞에서", pos: "50% 78%" }] },
     { id: "ksme-2025-fall", cat: "학회", title: "2025년도 대한기계학회 추계학술대회", date: "2025.12.10–13", place: "정선 강원랜드 컨벤션센터", text: "대한기계학회 창립 80주년 기념 학술대회",
       photos: [{ src: "assets/img/gallery/ksme-2025-fall-1.jpg", caption: "창립 80주년 기념 학술대회 포토부스", pos: "50% 2%" }] },
