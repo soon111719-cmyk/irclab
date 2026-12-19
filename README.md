@@ -35,6 +35,7 @@ assets/img/people/    교수·구성원 사진
 assets/img/gallery/   갤러리 사진
 assets/img/contact/   Contact 페이지 캠퍼스 사진
 assets/img/news/      소식 대표 이미지·본문 사진
+assets/files/         내려받기 파일 (교수 CV)
 ```
 
 ## 사진 넣기
@@ -59,7 +60,8 @@ assets/img/news/      소식 대표 이미지·본문 사진
 |---|---|
 | 새 학생 추가 | `members` 배열에 한 줄 추가 (`group` 이름이 같으면 같은 탭으로 묶임, `office` 칸도 쓸 수 있음) |
 | Past members 추가 | `members`에서 지우고 `past`에 `{ nameEn: "Gildong Hong", nameKo: "홍길동", period: "2025.03 – 2027.02" }` → 끝난 연도별로 묶여 최근 순으로 표시 |
-| 논문 추가 | `journals` 맨 위에 추가 → 번호·연도·홈 숫자·홈 논문 카드·검색 자동 반영. `area`를 적으면 해당 연구분야의 대표 논문 후보가 됨 |
+| 논문 추가 | `journals` 맨 위에 추가 (IF·JCR 예: `q: "Q1", f: "3.9", fy: 2025, jcr: "23.6"` → "Q1 · 2025 IF 3.9 · JCR Rank 23.6%") → 번호·연도·홈 숫자·홈 논문 카드·검색 자동 반영. `area`를 적으면 해당 연구분야의 대표 논문 후보가 됨 |
+| CV 교체 | 새 PDF를 `assets/files/`에 날짜가 들어간 새 이름으로 넣고 `meta.links.cv` 경로를 바꾸기. 휴대폰 번호·생년월일 등 개인정보는 반드시 지운 파일로 올리기 |
 | 학회 논문 추가 | `conferences.international` / `conferences.domestic` 맨 위 (국내 예: `{ t, a: "안종석*, 하창완", v: "학술대회명", loc: "장소", y: 2026, m: 11, kind: "poster" }`). 두 목록은 연도별 한 타임라인으로 합쳐지고 International / Domestic 표시가 붙습니다 |
 | 특허 추가 | `patents` (`s: "reg"` 등록, `s: "app"` 출원) |
 | 프로그램 등록 추가 | `software` 맨 위에 `{ t: "프로그램 이름", no: "C-2027-012345", date: "2027.03.02" }` → 등록번호의 연도별로 묶이고 개수도 자동 반영 (`date`는 없어도 됨) |
@@ -87,7 +89,7 @@ python -m http.server 8000
 3. **Settings → Pages**에서 Source를 `Deploy from a branch`, Branch를 `main` / `(root)`로 저장합니다.
 4. 1~2분 뒤 `https://<계정명>.github.io/irclab/` 주소로 열립니다.
 5. 학교 도메인 `irclab.kookmin.ac.kr`은 2026년 12월에 승인·연결되었습니다 (학교 DNS의 CNAME → `soon111719-cmyk.github.io`, 저장소 맨 위 `CNAME` 파일). `CNAME` 파일을 지우거나 바꾸면 도메인 연결이 끊기니 그대로 두세요.
-6. 수정한 파일을 다시 올리면 1~2분 뒤 사이트에 반영됩니다. 방문자의 브라우저는 CSS·JS 파일을 최대 10분 동안 저장해 두므로, `data.js`·`site.js`·`style.css`를 고쳤다면 모든 HTML 파일에 있는 `?v=20261219-2` 같은 버전 표시를 새 값(예: 그날 날짜 `?v=20270115`)으로 한꺼번에 바꿔서 올려 주세요. 그래야 이전에 사이트를 본 사람에게도 새 내용이 바로 보입니다 (편집기의 '폴더 전체에서 바꾸기'를 쓰면 편합니다).
+6. 수정한 파일을 다시 올리면 1~2분 뒤 사이트에 반영됩니다. 방문자의 브라우저는 CSS·JS 파일을 최대 10분 동안 저장해 두므로, `data.js`·`site.js`·`style.css`를 고쳤다면 모든 HTML 파일에 있는 `?v=20261220` 같은 버전 표시를 새 값(예: 그날 날짜 `?v=20270115`)으로 한꺼번에 바꿔서 올려 주세요. 그래야 이전에 사이트를 본 사람에게도 새 내용이 바로 보입니다 (편집기의 '폴더 전체에서 바꾸기'를 쓰면 편합니다).
 
 ## 배포 전후에 바꿀 옵션 (data.js → meta)
 

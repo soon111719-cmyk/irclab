@@ -287,7 +287,8 @@
     p.kind && `<span class="bd">${p.kind === 'oral' ? 'Oral' : 'Poster'}</span>`,
     p.idx && `<span class="bd${p.idx === 'SCIE' ? ' scie' : ''}">${esc(p.idx)}</span>`,
     p.q && `<span class="bd${p.q === 'Q1' ? ' q1' : ''}">${esc(p.q)}</span>`,
-    p.f && `<span class="bd">IF ${esc(p.f)}</span>`
+    p.f && `<span class="bd">${p.fy ? esc(p.fy) + ' ' : ''}IF ${esc(p.f)}</span>`,
+    p.jcr && `<span class="bd">JCR Rank ${esc(p.jcr)}%</span>`
   ].filter(Boolean).join('');
   const pubItem = (p, label) => {
     const title = p.doi ? `<a href="${esc(doiUrl(p.doi))}" target="_blank" rel="noopener">${esc(p.t)}</a>` : esc(p.t);
@@ -305,7 +306,7 @@
     items.forEach(it => { const y = it.o.y; if (!g.has(y)) g.set(y, []); g.get(y).push(it); });
     return [...g.entries()].sort((a, b) => b[0] - a[0]).map(([y, list]) => `<div class="yr"><h3>${y}</h3><ol>${list.map(it => pubItem(it.o, it.n)).join('')}</ol></div>`).join('');
   };
-  const spub = p => `<article class="spub">${p.doi ? `<a class="t" href="${esc(doiUrl(p.doi))}" target="_blank" rel="noopener">${esc(p.t)}</a>` : `<span class="t">${esc(p.t)}</span>`}<dl><dt>Author</dt><dd>${authors(p.a)}</dd><dt>Journal</dt><dd>${esc(p.v)}${p.vol ? ', ' + esc(p.vol) : ''}${p.pg ? ', ' + esc(p.pg) : ''}</dd><dt>Publication date</dt><dd>${p.y}.${p.m ? String(p.m).padStart(2, '0') + '.' : ''}</dd>${(p.idx || p.f || p.q) ? `<dt>Etc.</dt><dd>${[p.idx, p.f ? 'IF ' + p.f : '', p.q].filter(Boolean).map(esc).join(' · ')}</dd>` : ''}</dl></article>`;
+  const spub = p => `<article class="spub">${p.doi ? `<a class="t" href="${esc(doiUrl(p.doi))}" target="_blank" rel="noopener">${esc(p.t)}</a>` : `<span class="t">${esc(p.t)}</span>`}<dl><dt>Author</dt><dd>${authors(p.a)}</dd><dt>Journal</dt><dd>${esc(p.v)}${p.vol ? ', ' + esc(p.vol) : ''}${p.pg ? ', ' + esc(p.pg) : ''}</dd><dt>Publication date</dt><dd>${p.y}.${p.m ? String(p.m).padStart(2, '0') + '.' : ''}</dd>${(p.idx || p.f || p.q) ? `<dt>Etc.</dt><dd>${[p.idx, p.f ? (p.fy ? p.fy + ' ' : '') + 'IF ' + p.f : '', p.jcr ? 'JCR Rank ' + p.jcr + '%' : '', p.q].filter(Boolean).map(esc).join(' · ')}</dd>` : ''}</dl></article>`;
   const JABBR = {
     'Applied Sciences': 'Appl. Sci.', 'ISA Transactions': 'ISA Trans.', 'Mechatronics': 'Mecha\u00adtronics', 'Automatica': 'Auto\u00admatica',
     'IEEE Transactions on Magnetics': 'IEEE TMAG', 'IEEE Robotics and Automation Letters': 'IEEE RA-L', 'IEEE Transactions on Industrial Electronics': 'IEEE TIE',
