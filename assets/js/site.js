@@ -271,8 +271,9 @@
 
   /* publications */
   const ini = n => { const parts = n.trim().split(/\s+/); const last = parts.pop(); const first = parts.map(w => w.split('-').map(x => x ? x[0].toUpperCase() + '.' : '').join('-')).join(' '); return (first ? first + ' ' : '') + last; };
+  const ppg = p => p.pg ? (/[–-]/.test(p.pg) ? ', pp. ' : ', p. ') + p.pg : '';
   const cite = p => {
-    if (HANGUL.test(p.t)) return `${(p.a || '').split(/,\s*/).filter(Boolean).map(n => n.replace(/\*$/, '')).join(', ')}, "${p.t}," ${p.v}${p.loc ? ', ' + p.loc : ''}, ${whenP(p)}.`;
+    if (HANGUL.test(p.t)) return `${(p.a || '').split(/,\s*/).filter(Boolean).map(n => n.replace(/\*$/, '')).join(', ')}, "${p.t}," ${p.v}${p.loc ? ', ' + p.loc : ''}${ppg(p)}, ${whenP(p)}.`;
     const as = (p.a || '').split(/,\s*/).filter(Boolean).map(ini);
     const A = as.length > 2 ? as.slice(0, -1).join(', ') + ', and ' + as[as.length - 1] : as.join(' and ');
     const vm = /^(\S+?)\((.+)\)$/.exec(p.vol || '');
@@ -293,7 +294,7 @@
   const pubItem = (p, label) => {
     const title = p.doi ? `<a href="${esc(doiUrl(p.doi))}" target="_blank" rel="noopener">${esc(p.t)}</a>` : esc(p.t);
     const ve = ('loc' in p)
-      ? `<i>${esc(p.v)}</i>${p.loc ? `, ${esc(p.loc)}` : ''}, ${whenP(p)}`
+      ? `<i>${esc(p.v)}</i>${p.loc ? `, ${esc(p.loc)}` : ''}${esc(ppg(p))}, ${whenP(p)}`
       : `<i>${esc(p.v)}</i>${p.vol ? `, ${esc(p.vol)}` : ''}${p.pg ? `, ${esc(p.pg)}` : ''}, ${when(p)}`;
     const bd = badges(p) + [
       p.doi && `<span class="bd"><a href="${esc(doiUrl(p.doi))}" target="_blank" rel="noopener">DOI ↗</a></span>`,
