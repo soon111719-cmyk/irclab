@@ -61,7 +61,7 @@ assets/files/         내려받기 파일 (교수 CV)
 | 새 학생 추가 | `members` 배열에 한 줄 추가 (`group` 이름이 같으면 같은 탭으로 묶임, `office` 칸도 쓸 수 있음) |
 | Past members 추가 | `members`에서 지우고 `past`에 `{ nameEn: "Gildong Hong", nameKo: "홍길동", period: "2025.03 – 2027.02" }` → 끝난 연도별로 묶여 최근 순으로 표시 |
 | 논문 추가 | `journals` 맨 위에 추가 (IF·JCR 예: `q: "Q1", f: "3.9", fy: 2025, jcr: "23.6"` → "Q1 · 2025 IF 3.9 · JCR Rank 23.6%") → 번호·연도·홈 숫자·홈 논문 카드·검색 자동 반영. `area`를 적으면 해당 연구분야의 대표 논문 후보가 됨 |
-| CV 교체 | 새 PDF를 `assets/files/`에 날짜가 들어간 새 이름으로 넣고 `meta.links.cv` 경로를 바꾸기. 휴대폰 번호·생년월일 등 개인정보는 반드시 지운 파일로 올리기 |
+| CV 교체 | 새 PDF를 `assets/files/`에 날짜가 들어간 새 이름으로 넣고 `meta.links.cv` 경로를 바꾸기. 주민등록번호·생년월일 등 공개하면 안 되는 개인정보가 없는지 확인하고 올리기 |
 | 학회 논문 추가 | `conferences.international` / `conferences.domestic` 맨 위 (국내 예: `{ t, a: "안종석*, 하창완", v: "학술대회명", loc: "장소", y: 2026, m: 11, kind: "poster" }`, 쪽수가 있으면 `pg: "55–56"`, 장소를 모르면 `loc: ""`). 두 목록은 연도별 한 타임라인으로 합쳐지고 International / Domestic 표시가 붙습니다 |
 | 특허 추가 | `patents` (`s: "reg"` 등록, `s: "app"` 출원) |
 | 프로그램 등록 추가 | `software` 맨 위에 `{ t: "프로그램 이름", no: "C-2027-012345", date: "2027.03.02" }` → 등록번호의 연도별로 묶이고 개수도 자동 반영 (`date`는 없어도 됨) |
