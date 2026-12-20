@@ -25,7 +25,6 @@
   const HANGUL = /[\uac00-\ud7a3]/;
   const whenP = p => HANGUL.test(p.v || '') ? `${p.y}년${p.m ? ` ${p.m}월` : ''}` : when(p);
   const ymd = d => String(d).replace(/-/g, '.');
-  const ahead = d => { const [y, m] = String(d).split(/[.\-]/).map(Number), t = new Date(); return y > t.getFullYear() || (y === t.getFullYear() && (m || 1) > t.getMonth() + 1); };
   const term = t => { const [y, s] = String(t).split('-'); return s === '1' ? `Spring ${y}` : s === '2' ? `Fall ${y}` : t; };
   const doiUrl = d => 'https://doi.org/' + d;
   const lock = on => { root.style.overflow = on ? 'hidden' : ''; };
@@ -129,7 +128,7 @@
   if (showPast) peopleSub.push(['people.html#past', 'Past members', '이전 구성원']);
   const NAV = [
     { h: 'people.html', t: 'People', k: 'people', sub: peopleSub },
-    { h: 'research.html', t: 'Research', k: 'research', sub: [...(L.research || []).map(r => [`research.html#${r.id}`, r.title, r.ko]), ['research.html#featured', 'Featured project', '대표 과제'], ['research.html#grants', 'Funded research', '연구 과제 현황']] },
+    { h: 'research.html', t: 'Research', k: 'research', sub: [...(L.research || []).map(r => [`research.html#${r.id}`, r.title, r.ko]), ['research.html#featured', 'Featured project', '대표 과제']] },
     { h: 'publications.html', t: 'Publications', k: 'publications', sub: [['publications.html#journal', 'Journal papers', `저널 논문 ${S.j}편`], ['publications.html#conference', 'Conference papers', `학술대회 ${S.c}편`], ['publications.html#patents', 'Patents', `특허 ${S.p}건`], ['publications.html#software', 'Software', `프로그램 등록 ${S.sw}건`]] },
     { h: 'projects.html', t: 'Projects', k: 'projects', sub: [['projects.html', 'Ongoing projects', `진행 과제 ${PRJ_ON.length}건`], ['projects-completed.html', 'Completed projects', `완료 과제 ${PRJ_DONE.length}건`]] },
     { h: 'teaching.html', t: 'Teaching', k: 'teaching' },
@@ -575,7 +574,7 @@
     const ME = L.members || [];
     const groups = [...new Set(ME.map(m => m.group))];
     const tabs = [['*', 'All', ME.length], ...groups.map(g => [g, g, ME.filter(m => m.group === g).length])];
-    const card = m => `<article class="mc" data-g="${esc(m.group)}">${ava(m, 'mp')}<div class="mtop"><div class="mid"><div class="rl">${esc(m.role)}${m.since ? ` · ${ahead(m.since) ? 'from' : 'since'} ${esc(m.since)}` : ''}</div><div class="mn">${esc(m.nameEn)}${chk(m)}<small>${esc(m.nameKo || '')}</small></div></div>${m.email ? `<button class="cpy" type="button" data-copy="${esc(m.email)}" aria-label="Copy the email address of ${esc(m.nameEn)}">${IC.copy}</button>` : ''}</div>${(m.email || m.office || m.topic) ? `<dl>${m.email ? `<dt>Email</dt><dd><a href="mailto:${esc(m.email)}">${esc(m.email).replace('@', '<wbr>@')}</a></dd>` : ''}${m.office ? `<dt>Office</dt><dd>${esc(m.office)}</dd>` : ''}${m.topic ? `<dt>Research</dt><dd>${esc(m.topic)}</dd>` : ''}</dl>` : ''}</article>`;
+    const card = m => `<article class="mc" data-g="${esc(m.group)}">${ava(m, 'mp')}<div class="mtop"><div class="mid"><div class="rl">${esc(m.role)}${m.since ? `<span>since ${esc(m.since)}</span>` : ''}</div><div class="mn">${esc(m.nameEn)}${chk(m)}<small>${esc(m.nameKo || '')}</small></div></div>${m.email ? `<button class="cpy" type="button" data-copy="${esc(m.email)}" aria-label="Copy the email address of ${esc(m.nameEn)}">${IC.copy}</button>` : ''}</div>${(m.email || m.office || m.topic) ? `<dl>${m.email ? `<dt>Email</dt><dd><a href="mailto:${esc(m.email)}">${esc(m.email).replace('@', '<wbr>@')}</a></dd>` : ''}${m.office ? `<dt>Office</dt><dd>${esc(m.office)}</dd>` : ''}${m.topic ? `<dt>Research</dt><dd>${esc(m.topic)}</dd>` : ''}</dl>` : ''}</article>`;
     const open = `<a class="mc open" data-g="*open" href="${esc(M.links.recruit)}" target="_blank" rel="noopener"><span class="ava mp add" aria-hidden="true">+</span><div class="mtop"><div class="mid"><div class="rl">M.S. · Ph.D. · Undergraduate</div><div class="mn">Your seat is open</div></div></div><p>Interested in dynamics, control and robotics? Apply through the recruitment form ↗</p></a>`;
     const tb = put('mtabs', tabs.map(([k, t, n], i) => `<button class="fbtn" type="button" role="tab" aria-selected="${i === 0}" data-g="${esc(k)}">${esc(t)}<em>${n}</em></button>`).join(''));
     const grid = put('mgrid', ME.map(card).join('') + open);
@@ -602,7 +601,7 @@
 
   R.research = () => {
     const RS = L.research || [];
-    put('rside', [...RS.map(r => `<a href="#${esc(r.id)}">${esc(r.title)}<small>${esc(r.ko)}</small></a>`), '<a href="#featured">Featured project<small>대표 과제</small></a>', '<a href="#grants">Funded research<small>연구 과제 현황</small></a>'].join(''));
+    put('rside', [...RS.map(r => `<a href="#${esc(r.id)}">${esc(r.title)}<small>${esc(r.ko)}</small></a>`), '<a href="#featured">Featured project<small>대표 과제</small></a>'].join(''));
     const f = L.featured;
     const rtile = (r, ph, k) => {
       const pos = esc((ph && ph.pos) || '70% 50%'), v = pvid(ph), cap = pcap(ph);
@@ -617,7 +616,7 @@
     put('rmain', RS.map(r => {
       const rel = J.filter(p => p.area === r.id).slice(0, 3);
       return `<section class="rsec" id="${esc(r.id)}"><div class="rhead"><div><div class="eb">${esc(r.ko)}</div><h2>${esc(r.title)}</h2><p class="tx">${esc(r.text)}</p></div>${rbox(r)}</div>${(r.photos || []).length ? `<div class="rph n${Math.min(3, r.photos.length)}">${r.photos.map((ph, k) => rtile(r, ph, k)).join('')}</div>` : ''}<h3 class="mini">Key topics · 세부 연구</h3><ul class="topics">${r.points.map(p => `<li>${esc(p)}</li>`).join('')}</ul>${rel.length ? `<h3 class="mini">Selected publications · 대표 논문</h3><div class="spubs">${rel.map(spub).join('')}</div>` : ''}</section>`;
-    }).join('') + `<section class="rsec" id="featured"><div class="fbox"><div class="eb">Featured project <span style="color:rgba(255,255,255,.6)">대표 과제</span></div><h2>${esc(f.title)}</h2><p class="tx">${esc(f.text)}</p><ol class="fpts">${f.points.map(([b, s], i) => `<li class="fpt">${FICON[i] || ''}<b>${esc(b)}</b><span>${esc(s)}</span></li>`).join('')}</ol><div class="btns" style="margin-top:28px">${ext(M.links.youtube, 'Experiment videos on YouTube ↗', 'btn white')}</div></div></section><section class="rsec" id="grants"><div class="eb">Funded research <span>연구 과제 현황</span></div><h2>Research grants</h2><p class="tx">Projects funded by government agencies and research institutes.</p><div style="margin-top:28px">${grantsTable(PRJ_ON)}</div>${PRJ_DONE.length ? `<p class="tx" style="margin-top:18px"><a href="projects-completed.html">Completed projects (${PRJ_DONE.length}) →</a></p>` : ''}</section>`);
+    }).join('') + `<section class="rsec" id="featured"><div class="fbox"><div class="eb">Featured project <span style="color:rgba(255,255,255,.6)">대표 과제</span></div><h2>${esc(f.title)}</h2><p class="tx">${esc(f.text)}</p><ol class="fpts">${f.points.map(([b, s], i) => `<li class="fpt">${FICON[i] || ''}<b>${esc(b)}</b><span>${esc(s)}</span></li>`).join('')}</ol><div class="btns" style="margin-top:28px">${ext(M.links.youtube, 'Experiment videos on YouTube ↗', 'btn white')}</div></div></section>`);
     const rm = $('#rmain');
     if (rm) clipCtl(rm);
     /* clips: play only while on screen; a pause stays until pressed again; still under reduced motion */
@@ -777,11 +776,11 @@
       const ph = n.photos || [], all = npics(n);
       document.title = `${n.title} | News | IRC Lab`;
       view.innerHTML = `<div class="nback"><a href="#page-${pageOf(i)}">${IC.left}<span>목록으로</span></a></div><header class="nhd"><div class="nmeta"><span class="ctag">${esc(n.cat)}</span><time datetime="${esc(n.date)}">${esc(longDate(n.date))}</time>${ph.length ? `<span class="npc">${IC.img}사진 ${ph.length}장</span>` : ''}</div><h2>${esc(n.title)}</h2></header>${nhero(n)}<div class="prose">${prose(n)}</div>${ph.length ? `<div class="nphs">${ph.map((p, k) => `<button type="button" data-k="${Math.max(0, all.findIndex(q => psrc(q) === psrc(p)))}" aria-label="사진 ${k + 1} 크게 보기"><img src="${esc(psrc(p))}" alt="" loading="lazy" decoding="async"></button>`).join('')}</div>` : ''}<div class="nact">${n.album ? `<a class="btn line sm" href="gallery.html#${esc(n.album)}">${IC.img}갤러리 앨범 보기</a>` : ''}${nlinks(n).map(l => ext(l.url, `${IC.link}${esc(l.text || '원문 기사')} ↗`, 'btn line sm')).join('')}<button class="btn line sm" type="button" data-copylink>${IC.link}링크 복사</button></div><nav class="nadj" aria-label="Other news">${i + 1 < N.length ? adj(i + 1, '← 이전 소식', 'prv') : '<span></span>'}${i > 0 ? adj(i - 1, '다음 소식 →', 'nxt') : '<span></span>'}</nav><div class="nend"><a class="btn line" href="#page-${pageOf(i)}">목록으로</a></div>`;
-      /* wide pictures keep their own shape; tall ones (posters, certificates) sit whole on a blurred fill */
+      /* wide pictures keep their own shape; tall or near-square ones (posters, certificates) sit whole on a blurred fill */
       const fg = $('.nfg', view);
       if (fg) {
         const fig = fg.closest('.nhero');
-        const fit = () => { const r = fg.naturalWidth / fg.naturalHeight; if (!r) return; if (r < 1) fig.classList.add('tall'); else fig.style.setProperty('--ar', String(Math.min(Math.max(r, 4 / 3), 2.4))); };
+        const fit = () => { const r = fg.naturalWidth / fg.naturalHeight; if (!r) return; if (r < 1.2) fig.classList.add('tall'); else fig.style.setProperty('--ar', String(Math.min(Math.max(r, 4 / 3), 2.4))); };
         if (fg.complete) fit(); else fg.addEventListener('load', fit, { once: true });
       }
       wrapL.hidden = true;

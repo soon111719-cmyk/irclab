@@ -165,7 +165,7 @@ window.LAB = {
     ],
     /* activities, awards: [기간 또는 연도, 영문, 한글 설명]. 한글 설명은 작은 글씨로 아랫줄에 표시되고, 비워도 됩니다. */
     activities: [
-      ["2026 – present", "Director, Korean Society of Mechanical Engineers (KSME)", "대한기계학회 학술이사"],
+      ["2026 – present", "Board Member, Korean Society of Mechanical Engineers (KSME)", "대한기계학회 학술이사"],
       ["2024.07 – present", "Council Member, KSME", "대한기계학회 평의원"],
       ["2015 – present", "Director, Dynamics, Control, and Robotics Division, KSME", "대한기계학회 동역학·제어·로봇 부문 총무이사"],
       ["2026 – present", "Director, Education Division, KSME", "대한기계학회 교육부문 편집이사"],
@@ -489,6 +489,7 @@ window.LAB = {
       image: { src: "assets/img/news/2026-12-teaching-award.jpg", pos: "50% 30%" },
       body: ["평소 교원의 역할을 성실히 수행하였으며, 열정적인 학생교육으로 대학 발전에 공헌한 노력을 인정받아 2026년 12월 09일 국민대학교 공과대학으로부터 교육부문 우수교수상을 받았습니다."] },
     { date: "2026-11-27", cat: "학술발표", title: "2026년도 한국기계가공학회 추계학술대회",
+      image: { src: "assets/img/news/2026-11-ksmpe-fall-poster.jpg", pos: "50% 30%" },
       body: [
         "11월 25-28일 제주 그랜드하얏트에서 열린 2026년도 한국기계가공학회 추계학술대회에서 구두 발표 1편을 발표했습니다.",
         "## 구두발표 1건",
@@ -503,7 +504,7 @@ window.LAB = {
         "또한 인공지능을 활용하여 기계시스템의 상태를 실시간으로 모니터링하고, 수집된 데이터를 바탕으로 이상 상태를 진단하는 지능형 상태 감시 및 진단 기술을 연구하고 있다. 이러한 연구는 반도체 제조 장비를 비롯한 첨단 제조 시스템의 정밀도와 신뢰성을 높이고, 산업 현장에서 요구되는 기계시스템의 고속화·정밀화·지능화에 기여할 것으로 기대된다."
       ] },
     { date: "2026-11-12", cat: "학술발표", title: "2026년도 대한기계학회 추계학술대회", album: "ksme-2026-fall",
-      image: { src: "assets/img/news/2026-11-ksme-fall-conference.jpg", pos: "50% 22%" },
+      image: { src: "assets/img/news/2026-11-ksme-fall-poster.jpg", pos: "50% 22%" },
       summary: "11월 11–14일 제주 ICC에서 열린 대한기계학회 추계학술대회에서 구두 발표 2편, 포스터 발표 3편을 발표했습니다.",
       body: [
         "11월 11–14일 제주 ICC에서 열린 2026년도 대한기계학회 추계학술대회에서 구두 발표 2편, 포스터 발표 3편을 발표했습니다.",

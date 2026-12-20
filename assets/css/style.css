@@ -525,10 +525,13 @@ button.bd:hover,.bd a:hover{color:var(--ink)}
 .mc>:not(.ava){margin-inline:8px}
 .mc:hover{box-shadow:var(--shadow);transform:translateY(-3px)}
 .mc:hover .ava.mp img{transform:scale(1.03)}
-.mtop{display:flex;align-items:flex-start;gap:12px}
-.mid{flex:1}
-.mc .rl{font-size:13px;font-weight:750;color:var(--link)}
-.mc .mn{font-size:22px;font-weight:820;letter-spacing:-.03em;line-height:1.2;margin-top:2px}
+/* the copy button sits beside the role lines only, so the name below has the full width */
+.mtop{position:relative;display:flex;align-items:flex-start}
+.mid{flex:1;min-width:0}
+.mtop .cpy{position:absolute;top:0;right:0}
+.mc .rl{padding-right:50px;font-size:13px;font-weight:750;color:var(--link)}
+.mc .rl span{display:block}
+.mc .mn{font-size:20px;font-weight:820;letter-spacing:-.03em;line-height:1.2;margin-top:4px;white-space:nowrap}
 .mc .mn small{display:block;font-size:15px;color:var(--ink2);font-weight:650;letter-spacing:0;margin-top:3px}
 .mc dl{display:grid;gap:2px;margin:0;padding-top:14px;border-top:1px solid var(--line);font-size:14.5px;line-height:1.5}
 .mc dt{color:var(--ink3);font-weight:650;font-size:13px}
@@ -546,6 +549,7 @@ button.bd:hover,.bd a:hover{color:var(--ink)}
 .mc.open p{color:var(--ink2);font-size:15px}
 @media (max-width:960px){.mg{grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr))}}
 @media (max-width:560px){.mg{grid-template-columns:1fr}.mc{display:grid;grid-template-columns:104px minmax(0,1fr);align-items:center;gap:14px 16px;padding:14px 14px 18px}.mc>:not(.ava){margin-inline:0}.ava.mp{width:104px;border-radius:14px}.ava.mp .mono{font-size:38px}.ava.add{font-size:34px}.mc>dl,.mc>p{grid-column:1/-1}}
+@media (max-width:345px){.mc{grid-template-columns:80px minmax(0,1fr)}.ava.mp{width:80px}}
 .pm{display:grid}
 .pmy{display:grid;grid-template-columns:110px minmax(0,1fr);gap:24px;padding:22px 0;border-top:1px solid var(--line)}
 .pmy:last-child{border-bottom:1px solid var(--line)}
