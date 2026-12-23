@@ -471,6 +471,7 @@ button.bd:hover,.bd a:hover{color:var(--ink)}
 .ph h1{font-size:clamp(48px,6.6vw,92px);line-height:.95;letter-spacing:-.055em;font-weight:830;margin:16px 0 18px}
 .ph .tg{font-size:clamp(17px,1.4vw,20px);color:var(--ink2);max-width:46em;line-height:1.6}
 .ph .tg b{color:var(--ink);font-weight:720}
+.ph .tg .ko{display:block;margin-top:4px;font-size:clamp(14.5px,1.1vw,16px)}
 .subnav{display:flex;gap:28px;margin-top:clamp(32px,4.4vw,56px);overflow-x:auto;scrollbar-width:none}
 .subnav::-webkit-scrollbar{display:none}
 .subnav a{flex:none;padding:14px 0 13px;color:var(--ink2);text-decoration:none;font-weight:680;font-size:15.5px;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
