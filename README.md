@@ -89,10 +89,11 @@ python -m http.server 8000
 3. **Settings → Pages**에서 Source를 `Deploy from a branch`, Branch를 `main` / `(root)`로 저장합니다.
 4. 1~2분 뒤 `https://<계정명>.github.io/irclab/` 주소로 열립니다.
 5. 학교 도메인 `irclab.kookmin.ac.kr`은 2026년 12월에 승인·연결되었습니다 (학교 DNS의 CNAME → `soon111719-cmyk.github.io`, 저장소 맨 위 `CNAME` 파일). `CNAME` 파일을 지우거나 바꾸면 도메인 연결이 끊기니 그대로 두세요.
-6. 수정한 파일을 다시 올리면 1~2분 뒤 사이트에 반영됩니다. 방문자의 브라우저는 CSS·JS 파일을 최대 10분 동안 저장해 두므로, `data.js`·`site.js`·`style.css`를 고쳤다면 모든 HTML 파일에 있는 `?v=20261223-1` 같은 버전 표시를 새 값(예: 그날 날짜 `?v=20270115`)으로 한꺼번에 바꿔서 올려 주세요. 그래야 이전에 사이트를 본 사람에게도 새 내용이 바로 보입니다 (편집기의 '폴더 전체에서 바꾸기'를 쓰면 편합니다).
+6. 수정한 파일을 다시 올리면 1~2분 뒤 사이트에 반영됩니다. 방문자의 브라우저는 CSS·JS 파일을 최대 10분 동안 저장해 두므로, `data.js`·`site.js`·`style.css`를 고쳤다면 모든 HTML 파일에 있는 `?v=20261224-1` 같은 버전 표시를 새 값(예: 그날 날짜 `?v=20270115`)으로 한꺼번에 바꿔서 올려 주세요. 그래야 이전에 사이트를 본 사람에게도 새 내용이 바로 보입니다 (편집기의 '폴더 전체에서 바꾸기'를 쓰면 편합니다).
 
 ## 배포 전후에 바꿀 옵션 (data.js → meta)
 
 - `showReviewTags: false` → "확인 필요" 표시와 Past members 예시 안내를 숨김 (Past members가 비어 있으면 그 칸도 숨겨짐)
 - `embedMap: true` → Contact 페이지에 구글 지도 표시
+- `rooms: [{ ko, en, place }]` → Contact 페이지의 교수연구실·학생연구실·실험실 위치
 - `campusPhoto: { src, caption, pos }` → Contact 페이지 연락처 아래 사진 (이 줄을 지우면 사진 없이 표시)

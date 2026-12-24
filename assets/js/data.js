@@ -19,6 +19,11 @@ window.LAB = {
     office: "Rm. 328, Engineering Building",
     addressEn: "Rm. 328, Engineering Building, Kookmin University, 77 Jeongneung-ro, Seongbuk-gu, Seoul, Korea",
     addressKo: "서울시 성북구 정릉로 77 국민대학교 공학관 328호",
+    rooms: [   // Contact 페이지의 연구실·실험실 위치
+      { ko: "교수연구실", en: "Professor’s Office", place: "국민대학교 공학관 328호" },
+      { ko: "학생연구실", en: "Student Office", place: "국민대학교 공학관 304호" },
+      { ko: "실험실", en: "Experimental Lab", place: "국민대학교 공학관 310호" }
+    ],
     lat: 37.611752,
     lng: 126.993911,
     embedMap: false,          // 배포 후 true 로 바꾸면 Contact 페이지에 구글 지도가 표시됩니다
