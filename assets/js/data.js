@@ -158,7 +158,8 @@ window.LAB = {
       ]
     },
     career: [
-      ["2025.03 – present", "Assistant Professor", "Dept. of Mechanical Engineering, Kookmin University"],
+      ["2027.03 –", "Associate Professor", "Dept. of Mechanical Engineering, Kookmin University"],
+      ["2025.03 – 2027.02", "Assistant Professor", "Dept. of Mechanical Engineering, Kookmin University"],
       ["2023.09 – 2025.02", "Associate Professor", "UST-KIMM School"],
       ["2014.07 – 2025.02", "Senior Researcher", "Dept. of AI Machinery, Korea Institute of Machinery & Materials (KIMM)"],
       ["2014.03 – 2014.07", "Postdoctoral Researcher", "Dept. of Mechanical Engineering, KAIST"]
