@@ -17,8 +17,8 @@ window.LAB = {
     phone: "02-910-4675",
     phoneIntl: "+82-2-910-4675",
     office: "Rm. 328, Engineering Building",
-    addressEn: "Rm. 328, Engineering Building, Kookmin University, 77 Jeongneung-ro, Seongbuk-gu, Seoul, Korea",
-    addressKo: "서울시 성북구 정릉로 77 국민대학교 공학관 328호",
+    addressEn: "Rm. 328, Engineering Building, Kookmin University, 77 Jeongneung-ro, Seongbuk-gu, Seoul 02707, Republic of Korea",
+    addressKo: "(02707) 서울특별시 성북구 정릉로 77 국민대학교 공학관 328호",
     rooms: [   // Contact 페이지의 연구실·실험실 위치
       { ko: "교수연구실", en: "Professor’s Office", place: "국민대학교 공학관 328호" },
       { ko: "학생연구실", en: "Student Office", place: "국민대학교 공학관 304호" },
